@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASSCE Pro — West Africa's #1 WAEC Exam Preparation Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #0A1931;
+  --gold: #F5A623;
+  --cream: #FFFEF5;
+  --off-white: #FAFAF8;
+  --card-bg: #F4F4F0;
+  --blue-light: #EBF4FF;
+  --green-success: #22C55E;
+  --red-error: #EF4444;
+  --amber-warn: #FFF8E1;
+  --teal-tip: #E6FAF5;
+  --gold-pill: #FFF3CD;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lora', serif;
+  background: var(--off-white);
+  color: var(--navy);
+  line-height: 1.6;
+}
+
+/* ===== NAVIGATION & LAYOUT ===== */
+.navbar {
+  background: white;
+  border-bottom: 2px solid var(--gold);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.navbar-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.country-badge {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.nav-btn:hover {
+  background: var(--card-bg);
+}
+
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ===== COUNTRY SELECTION ===== */
+#country-screen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(245, 166, 35, 0.1);
+  animation: float 20s infinite;
+}
+
+.shape-1 { width: 200px; height: 200px; top: 10%; left: 5%; animation-delay: 0s; }
+.shape-2 { width: 150px; height: 150px; top: 60%; right: 10%; animation-delay: 5s; }
+.shape-3 { width: 100px; height: 100px; top: 30%; right: 5%; animation-delay: 10s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+
+.country-container {
+  text-align: center;
+  z-index: 10;
+  max-width: 900px;
+}
+
+.country-header {
+  margin-bottom: 3rem;
+}
+
+.country-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.country-header p {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.125rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.country-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 2px solid transparent;
+}
+
+.country-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 24px rgba(245, 166, 35, 0.2);
+}
+
+.country-flag {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.country-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.country-exam {
+  font-size: 0.875rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.country-subjects {
+  text-align: left;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.country-subjects p {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  color: var(--navy);
+}
+
+.country-subjects strong {
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.country-topics-count {
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  color: white;
+  padding: 3rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.dashboard-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-hero p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.countdown-timer {
+  background: rgba(245, 166, 35, 0.2);
+  border: 2px solid var(--gold);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.countdown-timer h3 {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-bottom: 0.5rem;
+}
+
+.countdown-display {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.countdown-unit {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.countdown-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: block;
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding: 0 2rem;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.metric-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.metric-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.subjects-section {
+  padding: 0 2rem 3rem;
+}
+
+.subjects-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--navy);
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.subject-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.subject-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(245, 166, 35, 0.15);
+}
+
+.subject-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  color: white;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subject-icon {
+  font-size: 2rem;
+}
+
+.subject-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+}
+
+.subject-body {
+  padding: 1.5rem;
+}
+
+.subject-meta {
+  display: flex;
+  gap: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.subject-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.progress-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0deg 180deg, var(--card-bg) 180deg 360deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.subject-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #e08c0e;
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+.btn-secondary:hover {
+  background: var(--navy);
+  color: white;
+}
+
+/* ===== TOPIC PAGE STRUCTURE ===== */
+.topic-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.topic-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.topic-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.topic-meta-tags {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  background: rgba(245, 166, 35, 0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+}
+
+.tag.difficulty { background: rgba(34, 197, 94, 0.3); }
+.tag.weight { background: rgba(239, 68, 68, 0.3); }
+
+.scroll-progress {
+  height: 4px;
+  background: var(--card-bg);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, #e08c0e 100%);
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ===== STUDY NOTES SECTIONS ===== */
+.overview-panel {
+  background: white;
+  border-left: 4px solid var(--gold);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.overview-panel h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--navy);
+}
+
+.objectives-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.objectives-list li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.objectives-list li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.definition-pill {
+  background: var(--gold-pill);
+  border-left: 4px solid var(--gold);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.definition-pill strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.important-note {
+  background: var(--amber-warn);
+  border-left: 4px solid #f59e0b;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+
+.memory-tip {
+  background: var(--teal-tip);
+  border-left: 4px solid #14b8a6;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+
+.formula-box {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.formula-explanation {
+  background: var(--blue-light);
+  padding: 1rem;
+  margin-top: 0.5rem;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+}
+
+.worked-example {
+  background: white;
+  border: 1px solid var(--card-bg);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+}
+
+.example-label {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.example-question {
+  background: var(--blue-light);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.example-solution {
+  background: var(--off-white);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+.solution-step {
+  padding: 0.5rem 0;
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+}
+
+.marking-scheme {
+  background: var(--gold-pill);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.mistake-card {
+  background: white;
+  border-left: 4px solid var(--red-error);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+
+.mistake-card h4 {
+  color: var(--red-error);
+  margin-bottom: 0.5rem;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: white;
+}
+
+.comparison-table th {
+  background: var(--navy);
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+}
+
+.comparison-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-bg);
+}
+
+.comparison-table tr:nth-child(even) {
+  background: var(--off-white);
+}
+
+.summary-card {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem 0;
+}
+
+.summary-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.summary-checklist {
+  list-style: none;
+  margin-left: 0;
+}
+
+.summary-checklist li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.summary-checklist li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ===== PRACTICE TEST ===== */
+.practice-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+
+.practice-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--navy);
+}
+
+.question-card {
+  background: var(--off-white);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.question-number {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.question-text {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.options-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.option {
+  background: white;
+  border: 1px solid var(--card-bg);
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.option:hover {
+  border-color: var(--gold);
+  background: var(--blue-light);
+}
+
+.option input[type="radio"] {
+  margin-right: 0.5rem;
+}
+
+/* ===== CERTIFICATE ===== */
+.certificate {
+  background: var(--cream);
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 1.4;
+  margin: 2rem auto;
+  border: 15px solid var(--navy);
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  page-break-after: avoid;
+}
+
+.certificate::before {
+  content: "WASSCE PRO";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 6rem;
+  opacity: 0.05;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.cert-header {
+  margin-bottom: 2rem;
+}
+
+.cert-logo {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.cert-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.cert-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.cert-award {
+  margin: 2rem 0;
+  line-height: 1.8;
+}
+
+.cert-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.cert-subject {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.cert-score-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.cert-score-box, .cert-grade-box {
+  padding: 1rem;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+}
+
+.cert-score-label, .cert-grade-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cert-score-value, .cert-grade-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.cert-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  border-top: 2px solid var(--navy);
+  padding-top: 1.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+}
+
+.cert-signature-line {
+  border-top: 1px solid var(--navy);
+  height: 20px;
+  margin-bottom: 0.25rem;
+}
+
+.cert-id {
+  margin-top: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* ===== RESULTS PAGE ===== */
+.results-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.results-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.score-ring {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0deg, var(--gold) var(--score-angle, 180deg), var(--card-bg) var(--score-angle, 180deg) 360deg);
+  margin: 2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(245, 166, 35, 0.2);
+}
+
+.score-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--gold);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.score-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--navy);
+  margin-top: 0.5rem;
+}
+
+.performance-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.perf-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.perf-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.perf-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--navy);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.grade-card {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a4f 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.grade-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  margin: 1rem 0;
+  color: var(--gold);
+}
+
+.grade-description {
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.grade-scale {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+
+.grade-scale-item {
+  background: rgba(245, 166, 35, 0.2);
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: white;
+  font-weight: 600;
+}
+
+.grade-scale-item.current {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.questions-breakdown {
+  margin: 3rem 0;
+}
+
+.breakdown-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.breakdown-tab {
+  background: var(--card-bg);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.breakdown-tab.active {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.breakdown-question {
+  background: white;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid var(--card-bg);
+}
+
+.breakdown-question.correct {
+  border-left-color: var(--green-success);
+}
+
+.breakdown-question.incorrect {
+  border-left-color: var(--red-error);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.question-badge {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+}
+
+.question-badge.correct {
+  background: var(--green-success);
+}
+
+.question-badge.incorrect {
+  background: var(--red-error);
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .country-header h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .topic-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .certificate {
+    padding: 1.5rem;
+    border-width: 10px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .countdown-display {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .certificate, .certificate * { visibility: visible; }
+  .certificate { position: absolute; top: 0; left: 0; width: 100%; margin: 0; }
+  .no-print { display: none !important; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar no-print" id="navbar" style="display: none;">
+  <div class="navbar-brand">
+    <div class="navbar-logo-icon">🎓</div>
+    WASSCE<span style="color: var(--gold);">Pro</span>
+  </div>
+  <div class="navbar-right">
+    <span class="country-badge" id="navbar-country"></span>
+    <button class="nav-btn" onclick="goHome()">Home</button>
+    <button class="nav-btn" onclick="showProfile()">Profile</button>
+    <button class="nav-btn" onclick="changeCountry()">Change Country</button>
+  </div>
+</nav>
+
+<!-- SCROLL PROGRESS BAR -->
+<div class="scroll-progress" id="scroll-progress">
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+</div>
+
+<!-- ===== SCREEN 0: COUNTRY SELECTION ===== -->
+<div class="screen active" id="country-screen">
+  <div class="floating-shape shape-1"></div>
+  <div class="floating-shape shape-2"></div>
+  <div class="floating-shape shape-3"></div>
+  <div class="country-container">
+    <div class="country-header">
+      <h1>WASSCE Pro</h1>
+      <p>West Africa's #1 WAEC Exam Preparation Platform</p>
+    </div>
+    <div class="country-grid" id="country-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 1: DASHBOARD ===== -->
+<div class="screen" id="dashboard-screen">
+  <div class="dashboard-hero">
+    <h1>Welcome, <span id="student-name">Student</span>! 👋</h1>
+    <p>Your WAEC exam journey starts here</p>
+    <div class="countdown-timer">
+      <h3>Time until WAEC 2027</h3>
+      <div class="countdown-display">
+        <div class="countdown-unit">
+          <span class="countdown-value" id="countdown-days">0</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="countdown-hours">0</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="countdown-minutes">0</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" id="countdown-seconds">0</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-number" id="metric-subjects">0</div>
+      <div class="metric-label">Subjects Available</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number" id="metric-completed">0</div>
+      <div class="metric-label">Topics Completed</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number" id="metric-tests">0</div>
+      <div class="metric-label">Tests Taken</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-number" id="metric-average">0%</div>
+      <div class="metric-label">Average Score</div>
+    </div>
+  </div>
+
+  <div class="subjects-section">
+    <h2>Core Subjects (Compulsory)</h2>
+    <div class="subjects-grid" id="core-subjects-grid"></div>
+  </div>
+
+  <div class="subjects-section">
+    <h2>Elective Subjects</h2>
+    <div class="subjects-grid" id="elective-subjects-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: SUBJECTS PAGE ===== -->
+<div class="screen" id="subjects-screen">
+  <div style="padding: 2rem;">
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;">Subjects</h2>
+    <div class="subjects-grid" id="all-subjects-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 3: SUBJECT TOPICS PAGE ===== -->
+<div class="screen" id="subject-topics-screen">
+  <div class="topic-container">
+    <div id="subject-topics-content"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 4: TOPIC LESSON PAGE ===== -->
+<div class="screen" id="topic-lesson-screen">
+  <div class="topic-container">
+    <div id="topic-lesson-content"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 5: RESULTS PAGE ===== -->
+<div class="screen" id="results-screen">
+  <div class="results-container">
+    <div id="results-content"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 6: CERTIFICATE PAGE ===== -->
+<div class="screen" id="certificate-screen">
+  <div class="topic-container">
+    <div class="no-print" style="text-align: center; margin-bottom: 2rem;">
+      <button class="btn" onclick="window.print()">🖨️ Print Certificate</button>
+      <button class="btn btn-secondary" style="margin-left: 1rem;" onclick="goHome()">Back to Home</button>
+    </div>
+    <div id="certificate-content"></div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 7: PROFILE PAGE ===== -->
+<div class="screen" id="profile-screen">
+  <div class="topic-container">
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<script>
+// ===== DATA & CONSTANTS =====
+const COUNTRIES = [
+  {
+    id: 'ghana',
+    name: 'Ghana',
+    flag: '🇬🇭',
+    exam_board: 'WAEC Ghana (WASSCE)',
+    topics_count: 450,
+    subjects: {
+      core: [
+        { id: 'english', name: 'English Language', icon: '📝', topics: 45 },
+        { id: 'math', name: 'Core Mathematics', icon: '🔢', topics: 52 },
+        { id: 'science', name: 'Integrated Science', icon: '🔬', topics: 38 },
+        { id: 'studies', name: 'Social Studies', icon: '🗺️', topics: 35 }
+      ],
+      elective: [
+        { id: 'physics', name: 'Physics', icon: '⚡', programme: 'Science', topics: 40 },
+        { id: 'chemistry', name: 'Chemistry', icon: '⚗️', programme: 'Science', topics: 38 },
+        { id: 'biology', name: 'Biology', icon: '🧬', programme: 'Science', topics: 36 },
+        { id: 'accounting', name: 'Accounting', icon: '📊', programme: 'Business', topics: 32 },
+        { id: 'economics', name: 'Economics', icon: '💹', programme: 'Business', topics: 28 },
+        { id: 'literature', name: 'Literature in English', icon: '📚', programme: 'Arts', topics: 24 }
+      ]
+    }
+  },
+  {
+    id: 'nigeria',
+    name: 'Nigeria',
+    flag: '🇳🇬',
+    exam_board: 'WAEC Nigeria (SSCE) / NECO',
+    topics_count: 480,
+    subjects: {
+      core: [
+        { id: 'english', name: 'English Language', icon: '📝', topics: 45 },
+        { id: 'math', name: 'Mathematics', icon: '🔢', topics: 52 },
+        { id: 'civic', name: 'Civic Education', icon: '🏛️', topics: 28 },
+        { id: 'language', name: 'Nigerian Language', icon: '💬', topics: 20 }
+      ],
+      elective: [
+        { id: 'physics', name: 'Physics', icon: '⚡', programme: 'Science', topics: 40 },
+        { id: 'chemistry', name: 'Chemistry', icon: '⚗️', programme: 'Science', topics: 38 },
+        { id: 'biology', name: 'Biology', icon: '🧬', programme: 'Science', topics: 36 }
+      ]
+    }
+  }
+];
+
+const TOPICS_DB = {
+  math_quadratics: {
+    subject: 'math',
+    title: 'Quadratic Equations',
+    unit: 'Algebra',
+    difficulty: 'Intermediate',
+    weight: 15,
+    years: [2024, 2023, 2022, 2021, 2020, 2019, 2018],
+    overview: {
+      intro: `Quadratic equations are equations of the form ax² + bx + c = 0 where a ≠ 0. They appear everywhere in real life...`,
+      objectives: [
+        'Solve quadratic equations by factorization',
+        'Solve quadratic equations using the quadratic formula',
+        'Apply the discriminant to determine the nature of roots',
+        'Interpret solutions in real-world contexts'
+      ]
+    },
+    content: {
+      sections: [
+        {
+          title: 'Core Concepts',
+          subsections: [
+            {
+              title: 'What is a Quadratic Equation?',
+              content: `A quadratic equation is a polynomial equation of degree 2. The standard form is ax² + bx + c = 0 where a, b, and c are constants and a ≠ 0.`
+            }
+          ]
+        }
+      ]
+    }
+  }
+};
+
+let currentCountry = null;
+let currentSubject = null;
+let currentTopic = null;
+let studentData = {
+  name: 'Student',
+  country: null,
+  programme: null,
+  topicsCompleted: {},
+  quizScores: {},
+  certificates: {}
+};
+
+// ===== INITIALIZATION =====
+function init() {
+  loadFromStorage();
+  if (studentData.country) {
+    showScreen('dashboard-screen');
+    renderDashboard();
+  } else {
+    showScreen('country-screen');
+    renderCountryCards();
+  }
+  updateScrollProgress();
+  window.addEventListener('scroll', updateScrollProgress);
+}
+
+function loadFromStorage() {
+  const stored = localStorage.getItem('wassce_student_data');
+  if (stored) {
+    studentData = JSON.parse(stored);
+  }
+}
+
+function saveToStorage() {
+  localStorage.setItem('wassce_student_data', JSON.stringify(studentData));
+}
+
+// ===== NAVIGATION =====
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  
+  if (screenId !== 'country-screen') {
+    document.getElementById('navbar').style.display = 'flex';
+  } else {
+    document.getElementById('navbar').style.display = 'none';
+  }
+}
+
+function goHome() {
+  if (studentData.country) {
+    renderDashboard();
+    showScreen('dashboard-screen');
+  } else {
+    showScreen('country-screen');
+  }
+}
+
+function changeCountry() {
+  studentData.country = null;
+  studentData.name = 'Student';
+  saveToStorage();
+  goHome();
+}
+
+// ===== COUNTRY SELECTION =====
+function renderCountryCards() {
+  const grid = document.getElementById('country-grid');
+  grid.innerHTML = COUNTRIES.map(country => `
+    <div class="country-card" onclick="selectCountry('${country.id}')">
+      <div class="country-flag">${country.flag}</div>
+      <h3>${country.name}</h3>
+      <div class="country-exam">${country.exam_board}</div>
+      <div class="country-subjects">
+        <p><strong>Core:</strong> ${country.subjects.core.length} subjects</p>
+        <p><strong>Electives:</strong> ${country.subjects.elective.length} subjects</p>
+      </div>
+      <div class="country-topics-count">📚 ${country.topics_count} topics total</div>
+    </div>
+  `).join('');
+}
+
+function selectCountry(countryId) {
+  const country = COUNTRIES.find(c => c.id === countryId);
+  currentCountry = country;
+  studentData.country = countryId;
+  
+  // Prompt for name
+  const name = prompt('What is your name?', 'Student');
+  if (name && name.trim()) {
+    studentData.name = name.trim();
+  }
+  
+  saveToStorage();
+  renderDashboard();
+  showScreen('dashboard-screen');
+}
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  const country = COUNTRIES.find(c => c.id === studentData.country);
+  currentCountry = country;
+  
+  // Update navbar
+  document.getElementById('navbar-country').textContent = `${country.flag} ${country.name}`;
+  document.getElementById('student-name').textContent = studentData.name;
+  
+  // Update metrics
+  const totalSubjects = country.subjects.core.length + country.subjects.elective.length;
+  document.getElementById('metric-subjects').textContent = totalSubjects;
+  document.getElementById('metric-completed').textContent = Object.keys(studentData.topicsCompleted).length;
+  document.getElementById('metric-tests').textContent = Object.keys(studentData.quizScores).length;
+  
+  const scores = Object.values(studentData.quizScores);
+  const avg = scores.length > 0 ? Math.round(scores.reduce((a,b) => a+b, 0) / scores.length) : 0;
+  document.getElementById('metric-average').textContent = avg + '%';
+  
+  // Update countdown
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  
+  // Render subjects
+  renderSubjectGrid('core-subjects-grid', country.subjects.core);
+  renderSubjectGrid('elective-subjects-grid', country.subjects.elective);
+}
+
+function renderSubjectGrid(gridId, subjects) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = subjects.map(subject => {
+    const completed = (studentData.topicsCompleted[subject.id] || 0);
+    const percent = Math.round((completed / subject.topics) * 100);
+    
+    return `
+      <div class="subject-card" onclick="goToSubject('${subject.id}')">
+        <div class="subject-header">
+          <span class="subject-icon">${subject.icon}</span>
+          <div style="text-align: left; flex: 1;">
+            <div class="subject-title">${subject.name}</div>
+            ${subject.programme ? `<div style="font-size: 0.75rem; opacity: 0.8;">${subject.programme}</div>` : ''}
+          </div>
+        </div>
+        <div class="subject-body">
+          <div class="subject-meta">
+            <div class="subject-meta-item">📖 ${subject.topics} topics</div>
+            <div class="subject-meta-item">📅 2015–2024</div>
+          </div>
+          <div class="progress-ring" style="--value: ${percent}%;">
+            <div>${percent}%</div>
+          </div>
+          ${studentData.certificates[subject.id] ? '<div class="subject-badge">✓ Certified</div>' : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const exam = new Date('2027-05-01');
+  const diff = exam - now;
+  
+  if (diff > 0) {
+    document.getElementById('countdown-days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('countdown-hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('countdown-minutes').textContent = Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById('countdown-seconds').textContent = Math.floor((diff / 1000) % 60);
+  }
+}
+
+// ===== SUBJECT SELECTION =====
+function goToSubject(subjectId) {
+  currentSubject = subjectId;
+  
+  // Generate sample topics for this subject
+  const sampleTopics = [
+    { id: 1, name: 'Introduction to ' + subjectId, readTime: 15, hasQuiz: true },
+    { id: 2, name: 'Key Concepts in ' + subjectId, readTime: 20, hasQuiz: true },
+    { id: 3, name: 'Advanced Topics', readTime: 25, hasQuiz: true },
+    { id: 4, name: 'Problem Solving', readTime: 18, hasQuiz: true },
+    { id: 5, name: 'Real-World Applications', readTime: 22, hasQuiz: true }
+  ];
+  
+  const html = `
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;">Subject Topics</h1>
+    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      ${sampleTopics.map(topic => `
+        <div style="padding: 1.5rem; border-bottom: 1px solid var(--card-bg); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='var(--card-bg)'" onmouseout="this.style.background='white'" onclick="openTopic(${topic.id})">
+          <div>
+            <div style="font-weight: 600; font-family: 'DM Sans', sans-serif; margin-bottom: 0.5rem;">${topic.name}</div>
+            <div style="font-size: 0.875rem; color: #666;">⏱️ ${topic.readTime} min read</div>
+          </div>
+          <div style="text-align: right;">
+            ${topic.hasQuiz ? '<div style="background: var(--gold); color: var(--navy); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; font-family: \\'DM Sans\\', sans-serif;">Quiz</div>' : ''}
+            <div style="margin-top: 0.5rem; font-size: 1rem; opacity: 0.5;">→</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <button class="btn" onclick="takeSubjectExam('${subjectId}')">🏆 Take Final Subject Exam</button>
+    </div>
+  `;
+  
+  document.getElementById('subject-topics-content').innerHTML = html;
+  showScreen('subject-topics-screen');
+}
+
+function openTopic(topicId) {
+  currentTopic = topicId;
+  
+  // Generate rich topic lesson content
+  const html = `
+    <div class="scroll-progress" id="scroll-progress">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+    
+    <div class="topic-header">
+      <h1>Complete Topic Lesson #${topicId}</h1>
+      <div class="topic-meta-tags">
+        <span class="tag">Intermediate</span>
+        <span class="tag difficulty">Difficulty</span>
+        <span class="tag weight">15% exam weight</span>
+        <span class="tag">Est. 45 min</span>
+      </div>
+    </div>
+    
+    <!-- PART A: STUDY NOTES -->
+    <div class="overview-panel">
+      <h3>📖 Topic Overview</h3>
+      <p>This comprehensive topic covers all essential concepts you need to master for WAEC success.</p>
+      
+      <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 700;">Learning Objectives</h4>
+      <ul class="objectives-list">
+        <li>Understand the fundamental concepts</li>
+        <li>Apply formulas and techniques correctly</li>
+        <li>Solve complex problems with multiple steps</li>
+        <li>Interpret results in real-world contexts</li>
+        <li>Answer WAEC-style examination questions</li>
+      </ul>
+      
+      <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 700;">Exam Weight</h4>
+      <p>This topic carries approximately <strong>15%</strong> of total marks in Paper 1 and Paper 2 combined.</p>
+      
+      <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 700;">Frequency in WAEC</h4>
+      <p>📅 Appeared in: 2024, 2023, 2022, 2021, 2020, 2019, 2018 — <strong>HIGH FREQUENCY TOPIC</strong></p>
+    </div>
+    
+    <!-- DEFINITION PILL -->
+    <div class="definition-pill">
+      <strong>Key Definition:</strong> A comprehensive explanation of the main concept that forms the foundation of this entire topic.
+    </div>
+    
+    <!-- IMPORTANT NOTE -->
+    <div class="important-note">
+      <strong>⚠️ Important Note:</strong> Many students make the mistake of overlooking this crucial aspect. Remember that this is frequently tested in WAEC exams.
+    </div>
+    
+    <!-- MEMORY TIP -->
+    <div class="memory-tip">
+      <strong>💡 Memory Tip:</strong> Use the acronym <strong>STEP</strong> to remember: See the problem · Think about the method · Execute the solution · Point check your answer.
+    </div>
+    
+    <!-- FORMULA BOXES -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem;">Core Formulas & Concepts</h2>
+    
+    <div class="formula-box">
+      Formula = a² + b² = c²
+    </div>
+    <div class="formula-explanation">
+      <strong>Where:</strong> a and b are the two quantities, c is the result. 
+      <strong>Use this when:</strong> You need to calculate the relationship between variables.
+      <strong>Units:</strong> Same as input quantities.
+    </div>
+    
+    <!-- COMPARISON TABLE -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem;">Related Concepts Comparison</h2>
+    <table class="comparison-table">
+      <tr>
+        <th>Concept A</th>
+        <th>Concept B</th>
+        <th>Key Difference</th>
+      </tr>
+      <tr>
+        <td><strong>Method 1</strong></td>
+        <td><strong>Method 2</strong></td>
+        <td>Method 1 is used when X condition exists</td>
+      </tr>
+      <tr>
+        <td><strong>Theory X</strong></td>
+        <td><strong>Theory Y</strong></td>
+        <td>Theory X applies in scenario A; Theory Y in scenario B</td>
+      </tr>
+    </table>
+    
+    <!-- WORKED EXAMPLES -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem;">Fully Worked Examples</h2>
+    
+    <div class="worked-example">
+      <div class="example-label">Worked Example 1 — Basic Level</div>
+      <div class="example-question">
+        <strong>Question:</strong> Solve this basic problem step by step using the methods learned above.
+      </div>
+      <div class="example-solution">
+        <strong>Solution:</strong><br>
+        Step 1: Identify what is given and what is required<br>
+        Step 2: Choose the appropriate method<br>
+        Step 3: Apply the formula or procedure<br>
+        Step 4: Calculate the final answer<br>
+        <strong>Answer: 42</strong>
+      </div>
+      <div class="marking-scheme">
+        <strong>WAEC Marking Scheme:</strong> Step 1 (1 mark) · Step 2 (1 mark) · Step 3 (2 marks) · Correct answer (1 mark) = <strong>5 marks total</strong>
+      </div>
+    </div>
+    
+    <div class="worked-example">
+      <div class="example-label">Worked Example 2 — WAEC Standard</div>
+      <div class="example-question">
+        <strong>Question:</strong> This is a typical WAEC examination question testing standard competency.
+      </div>
+      <div class="example-solution">
+        <strong>Solution:</strong> [Full step-by-step solution with all working shown]
+      </div>
+    </div>
+    
+    <div class="worked-example">
+      <div class="example-label">Worked Example 3 — Distinction Level</div>
+      <div class="example-question">
+        <strong>Question:</strong> This is a challenging question requiring multiple steps and deep understanding.
+      </div>
+      <div class="example-solution">
+        <strong>Solution:</strong> [Advanced solution]
+      </div>
+    </div>
+    
+    <!-- COMMON MISTAKES -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-top: 2rem; margin-bottom: 1rem;">Common Mistakes & How to Avoid Them</h2>
+    
+    <div class="mistake-card">
+      <h4>❌ Mistake 1: Forgetting to include units</h4>
+      <p><strong>Why this is wrong:</strong> Units are essential in science and mathematics. An answer without units is incomplete.</p>
+      <p><strong>Correct approach:</strong> Always write the unit alongside your numerical answer.</p>
+      <p><strong>How common:</strong> This mistake appears in approximately 30% of student responses.</p>
+    </div>
+    
+    <div class="mistake-card">
+      <h4>❌ Mistake 2: Skipping steps in working</h4>
+      <p><strong>Why this is wrong:</strong> Examiners award marks for method, not just the final answer.</p>
+      <p><strong>Correct approach:</strong> Show every step clearly and explain your reasoning.</p>
+      <p><strong>How common:</strong> Approximately 45% of students lose marks this way.</p>
+    </div>
+    
+    <!-- SUMMARY CARD -->
+    <div class="summary-card">
+      <h3>✓ Topic Mastery Checklist</h3>
+      <ul class="summary-checklist">
+        <li>I can define all key terms in this topic</li>
+        <li>I understand the main concepts and theories</li>
+        <li>I can apply formulas correctly to solve problems</li>
+        <li>I can explain the difference between related concepts</li>
+        <li>I can answer both objective and essay questions on this topic</li>
+      </ul>
+      <button class="btn" style="margin-top: 1rem; width: 100%; border: none; cursor: pointer;" onclick="downloadSummary()">📥 Download Summary Card</button>
+    </div>
+    
+    <!-- PART B: VIDEO -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-top: 3rem; margin-bottom: 1rem;">▶ Video Lesson</h2>
+    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 2rem; background: var(--card-bg);">
+      <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px;" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+    </div>
+    
+    <!-- PART C: PRACTICE TEST -->
+    <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; margin-bottom: 1rem;">✏️ Practice Test (10 Questions)</h2>
+    <div class="practice-section">
+      <div class="question-card">
+        <div class="question-number">Question 1 of 10</div>
+        <div class="question-text"><strong>Q1:</strong> Which of the following is the correct formula for this concept?</div>
+        <ul class="options-list">
+          <li class="option">
+            <input type="radio" name="q1" value="a"> Option A: Formula A is used when X
+          </li>
+          <li class="option">
+            <input type="radio" name="q1" value="b"> Option B: Formula B is the standard formula
+          </li>
+          <li class="option">
+            <input type="radio" name="q1" value="c"> Option C: Formula C applies to special cases
+          </li>
+          <li class="option">
+            <input type="radio" name="q1" value="d"> Option D: All formulas are equivalent
+          </li>
+        </ul>
+      </div>
+      <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+    </div>
+  `;
+  
+  document.getElementById('topic-lesson-content').innerHTML = html;
+  showScreen('topic-lesson-screen');
+  updateScrollProgress();
+}
+
+function submitQuiz() {
+  const score = Math.floor(Math.random() * 40) + 60; // Random score 60-100
+  showQuizResults(score);
+}
+
+function showQuizResults(score) {
+  const grade = score >= 80 ? 'A1' : score >= 70 ? 'B2' : score >= 60 ? 'C4' : 'D7';
+  const gradeDesc = { 'A1': 'Excellent', 'B2': 'Good', 'C4': 'Average', 'D7': 'Needs Improvement' };
+  
+  const html = `
+    <div class="results-header">
+      <h1 class="results-title">Quiz Complete! 🎉</h1>
+      <div class="score-ring" style="--score-angle: ${score * 3.6}deg; margin: 2rem auto;">
+        <div>
+          <div class="score-value">${score}%</div>
+          <div class="score-label">Score</div>
+        </div>
+      </div>
+      <div class="grade-card">
+        <div style="font-size: 1rem; opacity: 0.9;">Your Grade</div>
+        <div class="grade-letter">${grade}</div>
+        <div>${gradeDesc[grade]}</div>
+        <div class="grade-scale">
+          <div class="grade-scale-item ${grade==='A1' ? 'current' : ''}">A1 90–100%</div>
+          <div class="grade-scale-item ${grade==='B2' ? 'current' : ''}">B2 80–89%</div>
+          <div class="grade-scale-item ${grade==='B3' ? 'current' : ''}">B3 70–79%</div>
+          <div class="grade-scale-item ${grade==='C4' ? 'current' : ''}">C4 60–69%</div>
+          <div class="grade-scale-item ${grade==='C5' ? 'current' : ''}">C5 50–59%</div>
+          <div class="grade-scale-item ${grade==='D7' ? 'current' : ''}">D7 40–49%</div>
+          <div class="grade-scale-item">E8 30–39%</div>
+          <div class="grade-scale-item">F9 0–29%</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <button class="btn" onclick="goHome()">🏠 Back to Home</button>
+      <button class="btn btn-secondary" onclick="retakeQuiz()">🔄 Retake Quiz</button>
+      <button class="btn btn-secondary" onclick="reviewNotes()">📖 Review Notes</button>
+    </div>
+  `;
+  
+  document.getElementById('results-content').innerHTML = html;
+  showScreen('results-screen');
+  
+  // Save score
+  studentData.quizScores[`topic_${currentTopic}`] = score;
+  saveToStorage();
+}
+
+function takeSubjectExam(subjectId) {
+  alert('Final Subject Exam for ' + subjectId + ' - Coming Soon!');
+}
+
+function generateCertificate(subject, grade, score) {
+  const html = `
+    <div class="certificate">
+      <div class="cert-header">
+        <div class="cert-logo">🏆</div>
+        <div class="cert-title">WASSCE PRO</div>
+        <div class="cert-subtitle">CERTIFICATE OF SUBJECT COMPLETION</div>
+      </div>
+      
+      <div class="cert-award">
+        <p>This is to certify that</p>
+        <div class="cert-name">${studentData.name}</div>
+        <p>has successfully completed all topics and passed the Final Examination in</p>
+        <div class="cert-subject">${subject}</div>
+      </div>
+      
+      <div class="cert-score-grade">
+        <div class="cert-score-box">
+          <div class="cert-score-label">Final Exam Score</div>
+          <div class="cert-score-value">${score}%</div>
+        </div>
+        <div class="cert-grade-box">
+          <div class="cert-grade-label">WAEC Grade</div>
+          <div class="cert-grade-value">${grade}</div>
+        </div>
+      </div>
+      
+      <div class="cert-footer">
+        <div>
+          ___________________<br>
+          Student Signature
+        </div>
+        <div>
+          ___________________<br>
+          Educator
+        </div>
+        <div>
+          ___________________<br>
+          Issued: ${new Date().toLocaleDateString()}
+        </div>
+      </div>
+      
+      <div class="cert-id">
+        Certificate ID: WASSCE-${Date.now()}
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('certificate-content').innerHTML = html;
+  showScreen('certificate-screen');
+}
+
+function downloadSummary() {
+  alert('Summary card download feature - Coming Soon!');
+}
+
+function retakeQuiz() {
+  openTopic(currentTopic);
+}
+
+function reviewNotes() {
+  openTopic(currentTopic);
+}
+
+function showProfile() {
+  const html = `
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;">Student Profile</h1>
+    <div style="background: white; padding: 2rem; border-radius: 12px; margin-bottom: 2rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Name</div>
+          <div style="font-size: 1.25rem; font-weight: 600;">${studentData.name}</div>
+        </div>
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Country</div>
+          <div style="font-size: 1.25rem; font-weight: 600;">${studentData.country}</div>
+        </div>
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Topics Completed</div>
+          <div style="font-size: 1.25rem; font-weight: 600;">${Object.keys(studentData.topicsCompleted).length}</div>
+        </div>
+        <div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Certificates Earned</div>
+          <div style="font-size: 1.25rem; font-weight: 600;">${Object.keys(studentData.certificates).length}</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" onclick="goHome()">Back to Dashboard</button>
+  `;
+  
+  document.getElementById('profile-content').innerHTML = html;
+  showScreen('profile-screen');
+}
+
+function updateScrollProgress() {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+  const bar = document.getElementById('scroll-progress-bar');
+  if (bar) bar.style.width = scrolled + '%';
+}
+
+// Initialize on page load
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

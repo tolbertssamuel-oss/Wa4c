@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Quiz – WAECPrep</title>
+  <meta name="description" content="Practice WASSCE exam questions with timed quizzes across all 12+ subjects on WAECPrep." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="quiz.html" class="active">Practice Quiz</a>
+        <a href="notes.html">Study Notes</a>
+        <a href="progress.html">Progress</a>
+      </div>
+      <div class="navbar-cta"><a href="quiz.html" class="btn btn-primary btn-sm">Start Practicing</a></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="subjects.html">Subjects</a>
+    <a href="quiz.html" class="active">Practice Quiz</a>
+    <a href="notes.html">Study Notes</a>
+    <a href="progress.html">Progress</a>
+  </div>
+</nav>
+
+<!-- SUBJECT SELECTION VIEW -->
+<div id="selectionView">
+  <div class="page-header" style="margin-bottom:0;">
+    <div class="container">
+      <span class="badge badge-primary" style="margin-bottom:1rem;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        1,200+ Questions Available
+      </span>
+      <h1>Practice Quiz</h1>
+      <p>Select a subject below to start a timed practice session with real WASSCE-style questions.</p>
+    </div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <div class="quiz-subjects-grid" id="quizSubjectsGrid">
+
+        <div class="quiz-subject-card featured" data-subject="mixed" onclick="startQuiz('mixed','Mixed Practice','🎲')">
+          <div class="quiz-subject-icon">🎲</div>
+          <div class="quiz-subject-name">Mixed Practice</div>
+          <div class="quiz-subject-count">All Subjects</div>
+          <div class="quiz-subject-badge">Popular</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="mathematics" onclick="startQuiz('mathematics','Mathematics','📐')">
+          <div class="quiz-subject-icon">📐</div>
+          <div class="quiz-subject-name">Mathematics</div>
+          <div class="quiz-subject-count">240+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="english" onclick="startQuiz('english','English Language','📝')">
+          <div class="quiz-subject-icon">📝</div>
+          <div class="quiz-subject-name">English Language</div>
+          <div class="quiz-subject-count">180+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="physics" onclick="startQuiz('physics','Physics','⚡')">
+          <div class="quiz-subject-icon">⚡</div>
+          <div class="quiz-subject-name">Physics</div>
+          <div class="quiz-subject-count">200+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="chemistry" onclick="startQuiz('chemistry','Chemistry','⚗️')">
+          <div class="quiz-subject-icon">⚗️</div>
+          <div class="quiz-subject-name">Chemistry</div>
+          <div class="quiz-subject-count">190+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="biology" onclick="startQuiz('biology','Biology','🔬')">
+          <div class="quiz-subject-icon">🔬</div>
+          <div class="quiz-subject-name">Biology</div>
+          <div class="quiz-subject-count">170+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="government" onclick="startQuiz('government','Government','🏛️')">
+          <div class="quiz-subject-icon">🏛️</div>
+          <div class="quiz-subject-name">Government</div>
+          <div class="quiz-subject-count">150+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="economics" onclick="startQuiz('economics','Economics','📊')">
+          <div class="quiz-subject-icon">📊</div>
+          <div class="quiz-subject-name">Economics</div>
+          <div class="quiz-subject-count">160+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="literature" onclick="startQuiz('literature','Literature in English','📚')">
+          <div class="quiz-subject-icon">📚</div>
+          <div class="quiz-subject-name">Literature in English</div>
+          <div class="quiz-subject-count">140+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="history" onclick="startQuiz('history','History','📜')">
+          <div class="quiz-subject-icon">📜</div>
+          <div class="quiz-subject-name">History</div>
+          <div class="quiz-subject-count">130+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="geography" onclick="startQuiz('geography','Geography','🗺️')">
+          <div class="quiz-subject-icon">🗺️</div>
+          <div class="quiz-subject-name">Geography</div>
+          <div class="quiz-subject-count">145+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="commerce" onclick="startQuiz('commerce','Commerce','🏪')">
+          <div class="quiz-subject-icon">🏪</div>
+          <div class="quiz-subject-name">Commerce</div>
+          <div class="quiz-subject-count">120+ Questions</div>
+        </div>
+
+        <div class="quiz-subject-card" data-subject="crs" onclick="startQuiz('crs','Christian Religious Studies','✝️')">
+          <div class="quiz-subject-icon">✝️</div>
+          <div class="quiz-subject-name">Christian Religious Studies</div>
+          <div class="quiz-subject-count">110+ Questions</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ VIEW -->
+<div id="quizView" style="display:none;">
+  <div class="quiz-topbar">
+    <div class="container">
+      <div class="quiz-topbar-inner">
+        <button class="quiz-back-btn" onclick="exitQuiz()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <div class="quiz-subject-title" id="quizSubjectTitle">Mathematics</div>
+        <div class="quiz-meta">
+          <div class="quiz-timer" id="quizTimer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="timerDisplay">00:00</span>
+          </div>
+          <div class="quiz-counter" id="quizCounter">1 / 5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-progress-bar">
+    <div class="quiz-progress-fill" id="quizProgressFill" style="width:20%"></div>
+  </div>
+
+  <div class="section-sm">
+    <div class="container">
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-card-header">
+          <span class="quiz-q-badge" id="qBadge">Q1</span>
+          <span class="badge badge-gray" id="qYear">2023</span>
+          <span class="badge badge-accent" id="qDiff">medium</span>
+        </div>
+        <p class="quiz-question" id="quizQuestion">Loading question...</p>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          Previous
+        </button>
+        <div class="quiz-dots" id="quizDots"></div>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT VIEW -->
+<div id="resultView" style="display:none;">
+  <div class="section">
+    <div class="container">
+      <div class="result-card">
+        <div class="result-icon" id="resultIcon">🎉</div>
+        <h2 id="resultTitle">Quiz Complete!</h2>
+        <p id="resultSubtitle" class="result-subtitle">Here's how you performed</p>
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-num" id="resultScore">0/5</div>
+            <div class="result-stat-label">Correct Answers</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-num" id="resultPct">0%</div>
+            <div class="result-stat-label">Accuracy</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-num" id="resultTime">0:00</div>
+            <div class="result-stat-label">Time Taken</div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary btn-lg" onclick="retryQuiz()">Try Again</button>
+          <button class="btn btn-secondary btn-lg" onclick="exitQuiz()">Choose Subject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+          </a>
+        </div>
+        <p class="footer-tagline">Empowering West African students to excel in their WASSCE examinations through quality practice and study resources.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="subjects.html">All Subjects</a></li>
+          <li><a href="quiz.html">Practice Quiz</a></li>
+          <li><a href="notes.html">Study Notes</a></li>
+          <li><a href="progress.html">Track Progress</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Exam Tips</div>
+        <div class="footer-tips">🏆 Read questions carefully. Manage your time. Always review your answers before submitting.</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 WAEC Prep. Built for West African students preparing for WASSCE excellence.</div>
+  </div>
+</footer>
+
+<script>
+const QUESTION_BANK = {
+  mathematics: [
+    { q: "If 2x + 3 = 11, what is the value of x?", options: ["x = 3", "x = 4", "x = 5", "x = 7"], answer: 1, year: "2023", diff: "easy" },
+    { q: "Simplify: (x² – 9) ÷ (x – 3)", options: ["x + 3", "x – 3", "x² + 3", "x + 9"], answer: 0, year: "2022", diff: "medium" },
+    { q: "Find the gradient of a line passing through (2, 4) and (6, 12).", options: ["1", "2", "3", "4"], answer: 1, year: "2021", diff: "medium" },
+    { q: "What is the sum of interior angles of a hexagon?", options: ["540°", "720°", "360°", "900°"], answer: 1, year: "2023", diff: "easy" },
+    { q: "Solve for y: 3y – 7 = 2y + 5", options: ["y = 10", "y = 12", "y = 8", "y = 2"], answer: 1, year: "2022", diff: "easy" }
+  ],
+  english: [
+    { q: "Choose the word that is closest in meaning to 'Eloquent':", options: ["Silent", "Articulate", "Confused", "Hostile"], answer: 1, year: "2023", diff: "medium" },
+    { q: "Which sentence is grammatically correct?", options: ["He don't know the answer.", "She doesn't knows the answer.", "They doesn't play football.", "He doesn't know the answer."], answer: 3, year: "2022", diff: "easy" },
+    { q: "In Chinua Achebe's 'Things Fall Apart', what is Okonkwo's tragic flaw?", options: ["Laziness", "Fear of weakness", "Greed", "Dishonesty"], answer: 1, year: "2023", diff: "medium" },
+    { q: "Identify the figure of speech: 'The moon was a ghostly galleon tossed upon cloudy seas.'", options: ["Simile", "Personification", "Metaphor", "Hyperbole"], answer: 2, year: "2021", diff: "hard" },
+    { q: "The word 'Ubiquitous' means:", options: ["Rare", "Present everywhere", "Dangerous", "Beautiful"], answer: 1, year: "2022", diff: "hard" }
+  ],
+  physics: [
+    { q: "What is the SI unit of electric current?", options: ["Volt", "Watt", "Ampere", "Ohm"], answer: 2, year: "2023", diff: "easy" },
+    { q: "A body moving at constant velocity has what net force acting on it?", options: ["A large force", "A small force", "Zero force", "Variable force"], answer: 2, year: "2022", diff: "easy" },
+    { q: "Which type of wave requires a medium for propagation?", options: ["Radio waves", "Light waves", "Sound waves", "X-rays"], answer: 2, year: "2023", diff: "medium" },
+    { q: "The speed of light in a vacuum is approximately:", options: ["3 × 10⁶ m/s", "3 × 10⁸ m/s", "3 × 10¹⁰ m/s", "3 × 10⁴ m/s"], answer: 1, year: "2021", diff: "medium" },
+    { q: "What happens to the resistance of a metallic conductor as temperature increases?", options: ["Decreases", "Remains constant", "Increases", "Becomes zero"], answer: 2, year: "2022", diff: "hard" }
+  ],
+  chemistry: [
+    { q: "What is the chemical symbol for Gold?", options: ["Go", "Gd", "Au", "Ag"], answer: 2, year: "2023", diff: "easy" },
+    { q: "How many electrons does Carbon have?", options: ["4", "6", "8", "12"], answer: 1, year: "2022", diff: "easy" },
+    { q: "Which gas is produced when dilute HCl reacts with zinc?", options: ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"], answer: 2, year: "2023", diff: "medium" },
+    { q: "The pH of a neutral solution is:", options: ["0", "7", "14", "1"], answer: 1, year: "2022", diff: "easy" },
+    { q: "What type of bond exists in NaCl?", options: ["Covalent bond", "Metallic bond", "Ionic bond", "Hydrogen bond"], answer: 2, year: "2021", diff: "medium" }
+  ],
+  biology: [
+    { q: "What is the powerhouse of the cell?", options: ["Nucleus", "Ribosome", "Mitochondria", "Vacuole"], answer: 2, year: "2023", diff: "easy" },
+    { q: "Which blood group is the universal donor?", options: ["A", "B", "AB", "O"], answer: 3, year: "2022", diff: "easy" },
+    { q: "Photosynthesis takes place in which organelle?", options: ["Mitochondria", "Chloroplast", "Nucleus", "Cell wall"], answer: 1, year: "2023", diff: "easy" },
+    { q: "What is the process by which plants lose water through their leaves?", options: ["Respiration", "Transpiration", "Osmosis", "Diffusion"], answer: 1, year: "2021", diff: "medium" },
+    { q: "DNA stands for:", options: ["Deoxyribonucleic Acid", "Diribonucleic Acid", "Deoxyribose Acid", "Dioxynucleic Acid"], answer: 0, year: "2022", diff: "easy" }
+  ],
+  government: [
+    { q: "Who is regarded as the father of the Nigerian Constitution?", options: ["Nnamdi Azikiwe", "Sir Arthur Richards", "Sir Hugh Clifford", "Obafemi Awolowo"], answer: 2, year: "2022", diff: "medium" },
+    { q: "The concept of 'separation of powers' was propounded by:", options: ["John Locke", "Montesquieu", "Jean Rousseau", "Thomas Hobbes"], answer: 1, year: "2023", diff: "medium" },
+    { q: "Which of these is NOT a feature of democracy?", options: ["Free and fair elections", "Rule of law", "One-party system", "Fundamental human rights"], answer: 2, year: "2022", diff: "easy" }
+  ],
+  economics: [
+    { q: "When demand increases and supply remains constant, price will:", options: ["Fall", "Remain the same", "Rise", "Fluctuate"], answer: 2, year: "2023", diff: "easy" },
+    { q: "GDP stands for:", options: ["Gross Domestic Product", "General Domestic Price", "Gross Demand Product", "General Development Plan"], answer: 0, year: "2022", diff: "easy" },
+    { q: "Which type of market has only one seller?", options: ["Oligopoly", "Perfect competition", "Monopoly", "Duopoly"], answer: 2, year: "2021", diff: "medium" }
+  ],
+  mixed: [],
+  literature: [
+    { q: "Who wrote 'Things Fall Apart'?", options: ["Wole Soyinka", "Chinua Achebe", "Ngugi wa Thiong'o", "Ben Okri"], answer: 1, year: "2023", diff: "easy" }
+  ],
+  history: [
+    { q: "In what year did Nigeria gain independence?", options: ["1957", "1960", "1963", "1966"], answer: 1, year: "2023", diff: "easy" }
+  ],
+  geography: [
+    { q: "What is the largest desert in the world?", options: ["Kalahari", "Gobi", "Sahara", "Arabian"], answer: 2, year: "2023", diff: "easy" }
+  ],
+  commerce: [
+    { q: "Which document is sent by a seller to a buyer showing goods dispatched?", options: ["Invoice", "Receipt", "Advice note", "Debit note"], answer: 0, year: "2023", diff: "medium" }
+  ],
+  crs: [
+    { q: "In which city was Jesus born?", options: ["Jerusalem", "Nazareth", "Bethlehem", "Galilee"], answer: 2, year: "2023", diff: "easy" }
+  ]
+};
+
+// Build mixed pool
+const allQ = [];
+['mathematics','english','physics','chemistry','biology','government','economics'].forEach(s => {
+  QUESTION_BANK[s].forEach(q => allQ.push({...q, subject: s}));
+});
+QUESTION_BANK.mixed = allQ.sort(() => Math.random() - 0.5).slice(0, 5);
+
+let currentSubject = null, currentQuestions = [], currentIndex = 0, selectedAnswers = [], timerInterval = null, elapsed = 0, currentIcon = '📐';
+
+function startQuiz(subject, name, icon) {
+  currentSubject = subject;
+  currentIcon = icon;
+  const qs = QUESTION_BANK[subject] || [];
+  currentQuestions = qs.length > 5 ? qs.sort(() => Math.random() - 0.5).slice(0, 5) : qs.length > 0 ? qs : generateGeneric(name, 5);
+  currentIndex = 0;
+  selectedAnswers = new Array(currentQuestions.length).fill(-1);
+  elapsed = 0;
+  document.getElementById('selectionView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('quizView').style.display = '';
+  document.getElementById('quizSubjectTitle').textContent = name;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => { elapsed++; updateTimer(); }, 1000);
+  renderQuestion();
+}
+
+function generateGeneric(name, count) {
+  const qs = [];
+  for (let i = 0; i < count; i++) {
+    qs.push({ q: `${name} practice question ${i+1}: Choose the correct answer.`, options: ["Option A", "Option B", "Option C", "Option D"], answer: 0, year: "2023", diff: "medium" });
+  }
+  return qs;
+}
+
+function updateTimer() {
+  const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const s = String(elapsed % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+function renderQuestion() {
+  const q = currentQuestions[currentIndex];
+  const total = currentQuestions.length;
+  document.getElementById('qBadge').textContent = `Q${currentIndex + 1}`;
+  document.getElementById('qYear').textContent = q.year || '2023';
+  document.getElementById('qDiff').textContent = q.diff || 'medium';
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizCounter').textContent = `${currentIndex + 1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-option' + (selectedAnswers[currentIndex] === i ? ' selected' : '');
+    div.innerHTML = `<span class="quiz-opt-label">${labels[i]}</span><span>${opt}</span>`;
+    div.onclick = () => selectAnswer(i);
+    opts.appendChild(div);
+  });
+
+  // Dots
+  const dots = document.getElementById('quizDots');
+  dots.innerHTML = '';
+  currentQuestions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'quiz-dot' + (i === currentIndex ? ' active' : '') + (selectedAnswers[i] > -1 ? ' answered' : '');
+    d.onclick = () => { currentIndex = i; renderQuestion(); };
+    dots.appendChild(d);
+  });
+
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').textContent = currentIndex === total - 1 ? 'Finish' : 'Next';
+  document.getElementById('nextBtn').innerHTML = currentIndex === total - 1
+    ? 'Finish <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>'
+    : 'Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
+}
+
+function selectAnswer(i) {
+  selectedAnswers[currentIndex] = i;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentIndex < currentQuestions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  const correct = currentQuestions.filter((q, i) => selectedAnswers[i] === q.answer).length;
+  const total = currentQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('quizView').style.display = 'none';
+  document.getElementById('resultView').style.display = '';
+  document.getElementById('resultIcon').textContent = pct >= 80 ? '🏆' : pct >= 60 ? '👍' : '📚';
+  document.getElementById('resultTitle').textContent = pct >= 80 ? 'Excellent Work!' : pct >= 60 ? 'Good Effort!' : 'Keep Practicing!';
+  document.getElementById('resultSubtitle').textContent = `You scored ${pct}% in this quiz session.`;
+  document.getElementById('resultScore').textContent = `${correct}/${total}`;
+  document.getElementById('resultPct').textContent = `${pct}%`;
+  const m = Math.floor(elapsed / 60), s = elapsed % 60;
+  document.getElementById('resultTime').textContent = `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function retryQuiz() {
+  document.getElementById('resultView').style.display = 'none';
+  startQuiz(currentSubject, document.getElementById('quizSubjectTitle').textContent, currentIcon);
+}
+
+function exitQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quizView').style.display = 'none';
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('selectionView').style.display = '';
+}
+
+// Auto-start from URL param
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  const params = new URLSearchParams(window.location.search);
+  const subj = params.get('subject');
+  const map = { mathematics: ['mathematics','Mathematics','📐'], english: ['english','English Language','📝'], physics: ['physics','Physics','⚡'], chemistry: ['chemistry','Chemistry','⚗️'], biology: ['biology','Biology','🔬'], government: ['government','Government','🏛️'], economics: ['economics','Economics','📊'] };
+  if (subj && map[subj]) startQuiz(...map[subj]);
+});
+</script>
+</body>
+</html>

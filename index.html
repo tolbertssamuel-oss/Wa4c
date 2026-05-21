@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAECPrep – Master Your WAEC Exams with Confidence</title>
+  <meta name="description" content="WAECPrep helps West African students prepare for WASSCE examinations with 1,200+ practice questions, study notes, and progress tracking across 12+ subjects." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="wassce-platform.html">WASSCE Pro</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="quiz.html">Practice Quiz</a>
+        <a href="notes.html">Study Notes</a>
+        <a href="progress.html">Progress</a>
+      </div>
+      <div class="navbar-cta">
+        <a href="wassce-platform.html" class="btn btn-outline btn-sm" style="margin-right:.5rem;padding:.35rem .6rem;border:1px solid #0A1931;color:var(--navy);background:transparent;">WASSCE Pro</a>
+        <a href="quiz.html" class="btn btn-primary btn-sm">Start Practicing</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" class="active">Home</a>
+    <a href="wassce-platform.html">WASSCE Pro</a>
+    <a href="subjects.html">Subjects</a>
+    <a href="quiz.html">Practice Quiz</a>
+    <a href="notes.html">Study Notes</a>
+    <a href="progress.html">Progress</a>
+    <a href="wassce-platform.html" class="btn btn-primary btn-sm" style="margin-top:0.5rem;text-align:center;">Launch Platform</a>
+    <a href="quiz.html" class="btn btn-primary btn-sm" style="margin-top:0.5rem;text-align:center;">Start Practicing</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="badge badge-primary hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Your WASSCE Success Starts Here
+      </div>
+      <h1>Master Your WAEC Exams<br /><span class="hero-headline-accent">with Confidence</span></h1>
+      <p class="hero-sub">Practice with real exam-style questions, study curated notes, and track your progress across all WASSCE subjects. Join 50,000+ students already succeeding.</p>
+      <div class="hero-ctas">
+        <a href="wassce-platform.html" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, #0A1931 0%, #1a3a4f 100%); border: 2px solid #F5A623;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          🏆 WASSCE Pro Platform
+        </a>
+        <a href="quiz.html" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          Start Practicing
+        </a>
+        <a href="subjects.html" class="btn btn-secondary btn-lg">
+          Explore Subjects
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <span class="trust-avatar" style="background:#4ade80;">S</span>
+          <span class="trust-avatar" style="background:#60a5fa;">A</span>
+          <span class="trust-avatar" style="background:#f97316;">K</span>
+          <span class="trust-avatar" style="background:#a78bfa;">E</span>
+        </div>
+        <p class="trust-text"><strong>50,000+</strong> students already preparing</p>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float hero-card-1">
+        <div class="hc-icon">📐</div>
+        <div>
+          <div class="hc-title">Mathematics</div>
+          <div class="hc-sub">240+ Questions</div>
+        </div>
+      </div>
+      <div class="hero-mockup">
+        <div class="mockup-header">
+          <span class="mockup-dot r"></span><span class="mockup-dot y"></span><span class="mockup-dot g"></span>
+          <span class="mockup-title">Practice Quiz</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-q-label">Q1 · 2023 · Medium</div>
+          <div class="mockup-q">Simplify: (x² – 9) ÷ (x – 3)</div>
+          <div class="mockup-options">
+            <div class="mockup-opt">A &nbsp; x + 3</div>
+            <div class="mockup-opt selected">B &nbsp; x – 3</div>
+            <div class="mockup-opt">C &nbsp; x² + 3</div>
+            <div class="mockup-opt">D &nbsp; x + 9</div>
+          </div>
+          <div class="mockup-progress">
+            <div class="mockup-prog-label"><span>Question 1 of 5</span><span>00:42</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:20%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card-float hero-card-2">
+        <div class="hc-stat">94%</div>
+        <div class="hc-stat-label">Pass Rate</div>
+      </div>
+      <div class="hero-card-float hero-card-3">
+        <div class="hc-icon small">🏆</div>
+        <div class="hc-title small">Achievement Unlocked!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">12+</div>
+        <div class="stat-label">Subjects Covered</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">1,200+</div>
+        <div class="stat-label">Practice Questions</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Students Helped</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number accent">94%</div>
+        <div class="stat-label">Pass Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="badge badge-primary" style="margin-bottom:1rem;">Why WAECPrep?</div>
+      <h2>Everything You Need to Pass</h2>
+      <p>A complete toolkit built specifically for WASSCE students — from practice to performance tracking.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(45,80,22,0.1);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D5016" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Interactive Quizzes</h3>
+        <p>Timed, exam-style questions drawn from past WAEC papers across all subjects with instant feedback.</p>
+        <a href="quiz.html" class="feature-link">Start practicing →</a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(200,90,26,0.1);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C85A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Study Notes</h3>
+        <p>Syllabus-aligned notes curated by educators covering every topic you need for your WASSCE exams.</p>
+        <a href="notes.html" class="feature-link">Read notes →</a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(59,130,246,0.1);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Track Progress</h3>
+        <p>Monitor your accuracy, study time, and performance per subject to identify strengths and weaknesses.</p>
+        <a href="progress.html" class="feature-link">View progress →</a>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(139,92,246,0.1);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Exam Strategy</h3>
+        <p>Tips, techniques, and time management strategies crafted by top-scoring WASSCE graduates.</p>
+        <a href="notes.html" class="feature-link">Learn strategies →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE SUBJECTS -->
+<section class="section core-subjects-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge badge-primary" style="margin-bottom:1rem;">Core Subjects</div>
+      <h2>Start With the Essentials</h2>
+      <p>Every WASSCE candidate must take these core subjects. Build a strong foundation here first.</p>
+    </div>
+    <div class="core-subjects-grid">
+      <div class="core-card">
+        <div class="core-card-icon">📐</div>
+        <div class="core-card-content">
+          <div class="core-card-category">Core Subject</div>
+          <h3>Mathematics</h3>
+          <p>Algebra, geometry, statistics, and more — master every topic tested in WAEC Maths.</p>
+          <div class="core-card-meta">
+            <span class="badge badge-primary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 240+ Questions</span>
+          </div>
+        </div>
+        <div class="core-card-actions">
+          <a href="quiz.html" class="btn btn-primary btn-sm">Practice</a>
+          <a href="notes.html" class="btn btn-secondary btn-sm">Notes</a>
+        </div>
+      </div>
+      <div class="core-card">
+        <div class="core-card-icon">📝</div>
+        <div class="core-card-content">
+          <div class="core-card-category">Core Subject</div>
+          <h3>English Language</h3>
+          <p>Comprehension, grammar, essay writing, and oral English — ace every section of English.</p>
+          <div class="core-card-meta">
+            <span class="badge badge-primary"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 180+ Questions</span>
+          </div>
+        </div>
+        <div class="core-card-actions">
+          <a href="quiz.html" class="btn btn-primary btn-sm">Practice</a>
+          <a href="notes.html" class="btn btn-secondary btn-sm">Notes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MORE SUBJECTS -->
+<section class="section more-subjects-section">
+  <div class="container">
+    <div class="more-subjects-header flex-between">
+      <div>
+        <div class="badge badge-accent" style="margin-bottom:1rem;">Elective Subjects</div>
+        <h2>More Subjects</h2>
+        <p>Choose your electives and practice with subject-specific question banks.</p>
+      </div>
+      <a href="subjects.html" class="btn btn-secondary">View All Subjects</a>
+    </div>
+    <div class="electives-grid">
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">⚗️</span>
+        <div class="elective-name">Chemistry</div>
+        <div class="elective-count">190+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">🔬</span>
+        <div class="elective-name">Biology</div>
+        <div class="elective-count">170+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">⚡</span>
+        <div class="elective-name">Physics</div>
+        <div class="elective-count">200+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">🏛️</span>
+        <div class="elective-name">Government</div>
+        <div class="elective-count">150+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">📊</span>
+        <div class="elective-name">Economics</div>
+        <div class="elective-count">160+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">📚</span>
+        <div class="elective-name">Literature</div>
+        <div class="elective-count">140+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">🗺️</span>
+        <div class="elective-name">Geography</div>
+        <div class="elective-count">145+ Questions</div>
+      </a>
+      <a href="quiz.html" class="elective-card">
+        <span class="elective-icon">📜</span>
+        <div class="elective-name">History</div>
+        <div class="elective-count">130+ Questions</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-bg-shapes">
+    <div class="cta-shape cta-shape-1"></div>
+    <div class="cta-shape cta-shape-2"></div>
+  </div>
+  <div class="container">
+    <div class="cta-inner text-center">
+      <div class="badge" style="background:rgba(255,255,255,0.15);color:white;margin-bottom:1.25rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Limited Time — Free Access
+      </div>
+      <h2 style="color:white;font-size:clamp(1.75rem,4vw,2.75rem);">Ready to Ace Your Exams?</h2>
+      <p style="color:rgba(255,255,255,0.8);max-width:520px;margin:1rem auto 2rem;">Join thousands of West African students who improved their scores by an average of 28% with WAECPrep.</p>
+      <a href="quiz.html" class="btn btn-white btn-lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Begin Practice Session
+      </a>
+      <div class="cta-features">
+        <span>✓ No registration needed</span>
+        <span>✓ Free forever</span>
+        <span>✓ All 12 subjects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+          </a>
+        </div>
+        <p class="footer-tagline">Empowering West African students to excel in their WASSCE examinations through quality practice and study resources.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="subjects.html">All Subjects</a></li>
+          <li><a href="quiz.html">Practice Quiz</a></li>
+          <li><a href="notes.html">Study Notes</a></li>
+          <li><a href="progress.html">Track Progress</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Exam Tips</div>
+        <div class="footer-tips">
+          <span class="footer-tips-icon">🏆</span>
+          Read questions carefully. Manage your time. Always review your answers before submitting.
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 WAEC Prep. Built for West African students preparing for WASSCE excellence.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.feature-card, .core-card, .elective-card, .stat-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Notes – WAECPrep</title>
+  <meta name="description" content="Syllabus-aligned study notes for all WASSCE subjects on WAECPrep." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="notes.css" />
+</head>
+<body>
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+      </a>
+      <div class="navbar-links">
+        <a href="index.html">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="quiz.html">Practice Quiz</a>
+        <a href="notes.html" class="active">Study Notes</a>
+        <a href="progress.html">Progress</a>
+      </div>
+      <div class="navbar-cta"><a href="quiz.html" class="btn btn-primary btn-sm">Start Practicing</a></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a><a href="subjects.html">Subjects</a>
+    <a href="quiz.html">Practice Quiz</a><a href="notes.html" class="active">Study Notes</a>
+    <a href="progress.html">Progress</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-primary" style="margin-bottom:1rem;">📖 Syllabus-Aligned Study Materials</span>
+    <h1>Study Notes</h1>
+    <p>Comprehensive, exam-focused notes written by educators and aligned to the official WASSCE syllabus.</p>
+    <div class="notes-search" style="margin-top:1.5rem;">
+      <div class="search-wrap" style="max-width:500px;">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="notesSearch" type="text" placeholder="Search notes by title, topic, or keyword..." />
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="section-sm">
+  <div class="container">
+    <div class="notes-grid" id="notesGrid">
+
+      <div class="notes-card" data-subject="english" onclick="openSubjectNotes('english')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(200,90,26,0.1);">📝</div>
+          <div class="notes-count-badge">10 Notes</div>
+        </div>
+        <h3>English Language</h3>
+        <p>Complete WAEC English Language notes for Paper 1, Paper 2, and Paper 3.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Essay Writing</span>
+          <span class="topic-tag">Comprehension</span>
+          <span class="topic-tag">Lexis &amp; Structure</span>
+          <span class="topic-tag">Orals</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="physics" onclick="openSubjectNotes('physics')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(59,130,246,0.1);">⚡</div>
+          <div class="notes-count-badge">5 Notes</div>
+        </div>
+        <h3>Physics</h3>
+        <p>Mechanics, waves, electricity, optics, and modern physics explained clearly.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Mechanics</span>
+          <span class="topic-tag">Electricity</span>
+          <span class="topic-tag">Waves</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="chemistry" onclick="openSubjectNotes('chemistry')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(20,184,166,0.1);">⚗️</div>
+          <div class="notes-count-badge">5 Notes</div>
+        </div>
+        <h3>Chemistry</h3>
+        <p>Atomic structure, bonding, reactions, organic chemistry, and electrolysis.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Organic</span>
+          <span class="topic-tag">Bonding</span>
+          <span class="topic-tag">Reactions</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="biology" onclick="openSubjectNotes('biology')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(34,197,94,0.1);">🔬</div>
+          <div class="notes-count-badge">6 Notes</div>
+        </div>
+        <h3>Biology</h3>
+        <p>Cell biology, genetics, nutrition, ecology, reproduction, and evolution.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Genetics</span>
+          <span class="topic-tag">Ecology</span>
+          <span class="topic-tag">Cell Biology</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="government" onclick="openSubjectNotes('government')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(139,92,246,0.1);">🏛️</div>
+          <div class="notes-count-badge">3 Notes</div>
+        </div>
+        <h3>Government</h3>
+        <p>Political concepts, Nigerian government structure, and international relations.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Democracy</span>
+          <span class="topic-tag">Constitution</span>
+          <span class="topic-tag">International Orgs</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="economics" onclick="openSubjectNotes('economics')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(200,90,26,0.1);">📊</div>
+          <div class="notes-count-badge">3 Notes</div>
+        </div>
+        <h3>Economics</h3>
+        <p>Supply and demand, market structures, national income, and trade theory.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Microeconomics</span>
+          <span class="topic-tag">Trade</span>
+          <span class="topic-tag">GDP</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="literature" onclick="openSubjectNotes('literature')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(139,92,246,0.1);">📚</div>
+          <div class="notes-count-badge">1 Note</div>
+        </div>
+        <h3>Literature in English</h3>
+        <p>Key themes, characters, and analysis from WASSCE set texts and poetry.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Poetry</span>
+          <span class="topic-tag">Prose</span>
+          <span class="topic-tag">Drama</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="history" onclick="openSubjectNotes('history')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(139,92,246,0.1);">📜</div>
+          <div class="notes-count-badge">1 Note</div>
+        </div>
+        <h3>History</h3>
+        <p>Pre-colonial Africa, colonial rule, nationalism, and post-independence Africa.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Colonial Era</span>
+          <span class="topic-tag">Nationalism</span>
+          <span class="topic-tag">Independence</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="geography" onclick="openSubjectNotes('geography')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(139,92,246,0.1);">🗺️</div>
+          <div class="notes-count-badge">1 Note</div>
+        </div>
+        <h3>Geography</h3>
+        <p>Physical, human, and economic geography with map-reading skills.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Climate</span>
+          <span class="topic-tag">Population</span>
+          <span class="topic-tag">Map Reading</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="commerce" onclick="openSubjectNotes('commerce')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(200,90,26,0.1);">🏪</div>
+          <div class="notes-count-badge">1 Note</div>
+        </div>
+        <h3>Commerce</h3>
+        <p>Trade, banking, insurance, warehousing, and business documents.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Trade</span>
+          <span class="topic-tag">Banking</span>
+          <span class="topic-tag">Insurance</span>
+        </div>
+      </div>
+
+      <div class="notes-card" data-subject="crs" onclick="openSubjectNotes('crs')">
+        <div class="notes-card-top">
+          <div class="notes-icon" style="background:rgba(139,92,246,0.1);">✝️</div>
+          <div class="notes-count-badge">1 Note</div>
+        </div>
+        <h3>Christian Religious Studies</h3>
+        <p>Old and New Testament, church history, and ethical principles.</p>
+        <div class="notes-topics">
+          <span class="topic-tag">Old Testament</span>
+          <span class="topic-tag">New Testament</span>
+          <span class="topic-tag">Ethics</span>
+        </div>
+      </div>
+
+    </div>
+    <div id="notesNoResults" style="display:none;text-align:center;padding:4rem 2rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">📖</div>
+      <h3>No notes found</h3>
+      <p style="color:var(--text-muted);">Try a different search term.</p>
+    </div>
+  </div>
+</main>
+
+<!-- NOTE DETAIL MODAL -->
+<div id="noteModal" class="note-modal" style="display:none;">
+  <div class="note-modal-backdrop" onclick="closeModal()"></div>
+  <div class="note-modal-panel">
+    <div class="note-modal-header">
+      <div>
+        <div id="modalSubject" class="note-modal-subject"></div>
+        <h2 id="modalTitle" class="note-modal-title"></h2>
+      </div>
+      <button class="note-modal-close" onclick="closeModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="modalTopics" class="note-modal-topics"></div>
+    <div id="modalContent" class="note-modal-content"></div>
+    <div class="note-modal-footer">
+      <a href="quiz.html" class="btn btn-primary">Practice Questions</a>
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span><span class="logo-text-waec">WAEC</span><span class="logo-text-prep">Prep</span></span>
+          </a>
+        </div>
+        <p class="footer-tagline">Empowering West African students to excel in their WASSCE examinations through quality practice and study resources.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="subjects.html">All Subjects</a></li>
+          <li><a href="quiz.html">Practice Quiz</a></li>
+          <li><a href="notes.html">Study Notes</a></li>
+          <li><a href="progress.html">Track Progress</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Exam Tips</div>
+        <div class="footer-tips">🏆 Read questions carefully. Manage your time. Always review your answers before submitting.</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 WAEC Prep. Built for West African students preparing for WASSCE excellence.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+
+const NOTES = {
+  english: {
+    title: 'English Language Complete Study Notes',
+    subject: '📝 English Language · 10 Notes',
+    content: `
+      <p><strong>WASSCE English Language | SS3 / Form 6</strong><br>
+      West Africa Examinations Council</p>
+      <p><strong>Paper 1</strong> (Objectives) • <strong>Paper 2</strong> (Essays &amp; Comprehension) • <strong>Paper 3</strong> (Test of Orals)</p>
+      <p>These notes cover ALL examinable topics from the WAEC syllabus. Study each section carefully and practice past questions for every topic.</p>
+      <h3>TOPIC 1: Essay Writing (Continuous Writing)</h3>
+      <p><strong>Essay writing is the most heavily weighted section of WAEC Paper 2.</strong> It tests your ability to express ideas clearly, correctly, and convincingly in writing. You will be asked to write <strong>ONE essay</strong> from a choice of topics, and your response should be between <strong>450 and 600 words.</strong></p>
+      <p>WAEC examiners mark your essay on four main areas:</p>
+      <table>
+        <tr><th>Marking Area</th><th>What It Means</th></tr>
+        <tr><td><strong>Content</strong></td><td>Are your ideas relevant, interesting, and well-developed?</td></tr>
+        <tr><td><strong>Organisation</strong></td><td>Is the essay properly structured with intro, body, and conclusion?</td></tr>
+        <tr><td><strong>Expression</strong></td><td>Is your language clear, varied, and appropriate for the task?</td></tr>
+        <tr><td><strong>Mechanical Accuracy</strong></td><td>Is your grammar, spelling, and punctuation correct?</td></tr>
+      </table>
+      <p>Every essay type you write must satisfy all four areas to score high marks.</p>
+      <hr />
+      <h4>📌 PART A: THE EIGHT TYPES OF ESSAYS</h4>
+      <hr />
+      <h4>✏️ TYPE 1 — NARRATIVE ESSAY</h4>
+      <p><strong>What Is It?</strong><br>
+      A narrative essay <strong>tells a story.</strong> It can be a real personal experience or a completely fictional story. It is one of the most common essay types in WAEC and is usually the favourite choice of candidates — but it is also one of the most poorly done because students think telling any story is enough. It is not. A good narrative essay must be <strong>carefully structured, vividly written, and purposeful.</strong></p>
+      <hr />
+      <h4>The Five Core Elements of a Narrative Essay</h4>
+      <p><strong>1. Plot</strong><br>
+      The sequence of events that make up the story. Every narrative must have:</p>
+      <ul>
+        <li>An <strong>opening situation</strong> — where things stand at the beginning</li>
+        <li>A <strong>rising action</strong> — events that build tension or develop the story</li>
+        <li>A <strong>climax</strong> — the highest point of tension or the turning point</li>
+        <li>A <strong>falling action</strong> — what happens immediately after the climax</li>
+        <li>A <strong>resolution</strong> — how everything ends and what is learnt</li>
+      </ul>
+      <p><strong>2. Setting</strong><br>
+      Where and when the story takes place. Describe your setting briefly but vividly — it helps the reader visualise the story. Do not spend too long on setting; it supports the story, it is not the story.</p>
+      <p><strong>3. Characters</strong><br>
+      The people in your story. In an exam essay, you usually have one main character (yourself or a protagonist) and one or two supporting characters. Give them names. Make them feel real through dialogue and action.</p>
+      <p><strong>4. Conflict</strong><br>
+      Every good narrative has a problem or tension that drives the story forward. Without conflict, there is no story — just a list of events. Your conflict can be:</p>
+      <ul>
+        <li>Person vs Person (a fight, disagreement, competition)</li>
+        <li>Person vs Nature (a storm, flood, illness)</li>
+        <li>Person vs Society (pressure, expectations, injustice)</li>
+        <li>Person vs Self (inner struggle, difficult decision)</li>
+      </ul>
+      <p><strong>5. Theme / Moral</strong><br>
+      The deeper message of your story. What does it teach? What does the reader take away? In WAEC narratives, always end by reflecting on what the experience taught you or how it changed you.</p>
+      <hr />
+      <h4>Full Structure of a Narrative Essay</h4>
+      <p><strong>Introduction (Paragraph 1) — Set the scene and hook the reader</strong></p>
+      <p>Do not begin with "One day, I woke up and..." That is weak and unoriginal. Instead, open in the middle of the action, or with a reflection that draws the reader in.</p>
+      <p>Strong opening examples:</p>
+      <ul>
+        <li>"I had always believed I was brave — until the night the river rose and swallowed our village whole."</li>
+        <li>"Nobody warned me that the decision I made on that rainy Thursday would follow me for the rest of my life."</li>
+        <li>"The smell of smoke reached me before the sound of screaming did."</li>
+      </ul>
+      <p>Your introduction should:</p>
+      <ul>
+        <li>Hook the reader immediately</li>
+        <li>Establish the setting (briefly)</li>
+        <li>Introduce the main character(s)</li>
+        <li>Hint at what the story is about</li>
+      </ul>
+      <hr />
+      <h4>Body Paragraph 1 — The beginning of the story / background</h4>
+      <p>Provide context. What was the situation before the main event? Who was involved? What were the circumstances? Keep this brief — do not spend more than one paragraph here.</p>
+      <hr />
+      <h4>Body Paragraph 2 — The rising action / development</h4>
+      <p>The story begins to develop. The conflict or problem is introduced. Tension starts to build. Use vivid descriptions, dialogue, and action to bring this section alive.</p>
+      <hr />
+      <h4>Body Paragraph 3 — The climax / turning point</h4>
+      <p>This is the most important and exciting part of your story. Something happens that changes everything. This is where your writing must be most vivid and engaging. Use short sentences to create urgency. Use dialogue. Use description of emotions.</p>
+      <hr />
+      <h4>Body Paragraph 4 — The falling action / aftermath</h4>
+      <p>What happened immediately after the climax? How did the characters react? What were the immediate consequences?</p>
+      <hr />
+      <h4>Conclusion (Final Paragraph) — Resolution and reflection</h4>
+      <p>How did the story end? What did you learn? How did it change you? End with a sentence that leaves an impression on the reader.</p>
+      <p>Strong closing examples:</p>
+      <ul>
+        <li>"From that day, I understood that courage is not the absence of fear — it is the decision to act in spite of it."</li>
+        <li>"I have never looked at a stranger the same way since."</li>
+        <li>"That experience did not break me. If anything, it made me who I am today."</li>
+      </ul>
+      <hr />
+      <h4>Language Tips for Narrative Essays</h4>
+      <ul>
+        <li>Use <strong>time connectives</strong> to show sequence: <em>First, then, suddenly, before long, meanwhile, eventually, at last, the moment, no sooner had...</em></li>
+        <li>Use <strong>vivid verbs</strong> instead of weak ones: instead of "walked," write "trudged," "sprinted," "crept," "stumbled"</li>
+        <li>Use <strong>sensory language</strong>: describe what you saw, heard, smelled, felt, tasted</li>
+        <li>Use <strong>dialogue</strong> to make the story feel real and bring characters to life</li>
+        <li>Use short sentences at moments of high tension to create urgency</li>
+        <li>Use longer, flowing sentences in descriptive or reflective sections</li>
+      </ul>
+      <hr />
+      <h4>Common Narrative Essay Topics in WAEC</h4>
+      <ul>
+        <li>"Write a story that ends with: 'I will never forget that day as long as I live.'"</li>
+        <li>"Write about an experience that changed your view about life."</li>
+        <li>"Tell a story about a time you were in a difficult situation and how you handled it."</li>
+        <li>"Write a story in which honesty played an important role."</li>
+        <li>"Narrate an event that taught you the value of friendship."</li>
+      </ul>
+      <p><strong>⭐ EXAM TIP:</strong> In narrative essays, WAEC sometimes gives you the <strong>first sentence</strong> or the <strong>last sentence</strong> and asks you to build a story around it. In that case, your story must logically lead to or flow from that given sentence. Do not ignore it or treat it as optional.</p>
+      <h3>TOPIC 2: Comprehension</h3>
+      <p>In Paper 2, you will read one or two passages and answer questions on them. Comprehension tests your ability to understand, interpret, and respond to written texts.</p>
+      <h4>2.1 How to Approach Comprehension</h4>
+      <ol>
+        <li>Read the questions FIRST before reading the passage — know what to look for.</li>
+        <li>Read the passage carefully, noting the topic and tone.</li>
+        <li>Underline key words and relevant sections.</li>
+        <li>Answer in COMPLETE SENTENCES unless asked for a list.</li>
+        <li>Use your OWN WORDS unless asked to quote directly from the passage.</li>
+        <li>Check that your answer matches the number of points required.</li>
+      </ol>
+      <p><strong>EXAM TIP:</strong> For 'in your own words' questions, never lift phrases directly from the passage. Paraphrase accurately but do not change the meaning.</p>
+      <h4>2.2 Types of Comprehension Questions</h4>
+      <p><strong>Literal Questions</strong> The answer is directly stated in the passage.</p>
+      <p><strong>Inferential Questions</strong> 'What does the writer imply...' — read between the lines.</p>
+      <p><strong>Vocabulary Questions</strong> 'As used in the passage, what does X mean?' — use context clues.</p>
+      <p><strong>Summary Questions</strong> 'In 3 sentences, summarise...' — pick the main points; avoid minor details.</p>
+      <p><strong>Tone/Attitude Questions</strong> 'What is the writer's attitude to...' — look for loaded words and emotional language.</p>
+      <h4>2.3 Understanding Tone &amp; Attitude</h4>
+      <p><strong>Formal / Objective</strong> Scholarly, academic, impersonal, factual, neutral.</p>
+      <p><strong>Critical / Negative</strong> Sarcastic, condescending, dismissive, cynical, bitter.</p>
+      <p><strong>Positive / Encouraging</strong> Optimistic, enthusiastic, admiring, celebratory.</p>
+      <p><strong>Emotional / Passionate</strong> Fervent, indignant, sympathetic, compassionate.</p>
+      <p><strong>Humorous</strong> Satirical, ironic, witty, light-hearted, tongue-in-cheek.</p>
+      <h4>2.4 Summary Writing</h4>
+      <ul>
+        <li>Identify ONLY the main points — ignore examples, repetitions, and illustrations.</li>
+        <li>Write in your own words as much as possible.</li>
+        <li>Use the exact number of points/sentences required.</li>
+        <li>Write in continuous prose unless told otherwise.</li>
+        <li>Do not add your own opinion.</li>
+      </ul>
+      <p>A common format: 'In not more than 5 sentences, summarise the problems identified by the writer.' Count your sentences before submitting.</p>
+      <h3>TOPIC 3: Lexis &amp; Structure (Paper 1 — Objectives)</h3>
+      <p>Paper 1 contains 80 multiple-choice questions covering vocabulary (Lexis) and grammar (Structure). This is worth 40% of your total score.</p>
+      <h4>3.1 Parts of Speech</h4>
+      <p><strong>Noun</strong> A naming word. Types: Proper (Lagos), Common (city), Abstract (justice), Collective (flock), Countable/Uncountable.</p>
+      <p><strong>Pronoun</strong> Replaces a noun. Types: Personal (I, he, they), Possessive (mine, hers), Reflexive (himself), Relative (who, which, that).</p>
+      <p><strong>Verb</strong> An action or state word. Types: Action (run), State (seem), Transitive (needs an object), Intransitive (no object), Auxiliary (is, have, will).</p>
+      <p><strong>Adjective</strong> Describes a noun. Types: Descriptive (tall), Numeral (three), Demonstrative (this), Possessive (our), Interrogative (which).</p>
+      <p><strong>Adverb</strong> Modifies a verb, adjective, or another adverb. Types: Manner (quickly), Time (yesterday), Place (here), Frequency (always), Degree (very).</p>
+      <p><strong>Preposition</strong> Shows relationship in time or space. Examples: at, in, on, by, from, under, between, among, despite.</p>
+      <p><strong>Conjunction</strong> Joins words or clauses. Coordinating: and, but, or, so, for. Subordinating: because, although, when, unless, until, since, if.</p>
+      <p><strong>Interjection</strong> An exclamation showing emotion. Examples: Oh!, Alas!, Hurray!, Ouch!</p>
+      <h4>3.2 Tenses</h4>
+      <p><strong>Simple Present</strong> She writes every day. / He does not play.</p>
+      <p><strong>Present Continuous</strong> She is writing now.</p>
+      <p><strong>Present Perfect</strong> She has written three letters.</p>
+      <p><strong>Present Perfect Continuous</strong> She has been writing for an hour.</p>
+      <p><strong>Simple Past</strong> She wrote yesterday.</p>
+      <p><strong>Past Continuous</strong> She was writing when I arrived.</p>
+      <p><strong>Past Perfect</strong> She had written before I arrived.</p>
+      <p><strong>Past Perfect Continuous</strong> She had been writing for an hour when I arrived.</p>
+      <p><strong>Simple Future</strong> She will write tomorrow.</p>
+      <p><strong>Future Continuous</strong> She will be writing at noon.</p>
+      <p><strong>Future Perfect</strong> She will have written by noon.</p>
+      <p><strong>Future Perfect Continuous</strong> She will have been writing for two hours by noon.</p>
+      <p><strong>EXAM TIP:</strong> Watch out for 'sequence of tenses' in complex sentences. If the main verb is past, subordinate clauses usually take past tense too.</p>
+      <h4>3.3 Subject-Verb Agreement</h4>
+      <ul>
+        <li>Singular subjects take singular verbs: 'The boy runs fast.'</li>
+        <li>Plural subjects take plural verbs: 'The boys run fast.'</li>
+        <li>Collective nouns (team, committee, group) are usually singular in formal English: 'The committee has decided.'</li>
+        <li>'Either...or', 'neither...nor' — verb agrees with the closer subject.</li>
+        <li>'As well as', 'along with', 'together with' — verb agrees with first subject.</li>
+        <li>Indefinite pronouns (everyone, anyone, nobody, someone) take singular verbs: 'Everyone is responsible.'</li>
+      </ul>
+      <h4>3.4 Articles</h4>
+      <p><strong>Definite Article (the)</strong> Used for specific or previously mentioned nouns: 'The book on the table is mine.'</p>
+      <p><strong>Indefinite Article (a)</strong> Used before consonant sounds: 'a book', 'a European' (yu- sound).</p>
+      <p><strong>Indefinite Article (an)</strong> Used before vowel sounds: 'an apple', 'an hour', 'an MBA'.</p>
+      <p><strong>Zero Article</strong> No article before plural countable nouns used generally: 'Dogs are loyal.'</p>
+      <h4>3.5 Pronouns — Common Errors</h4>
+      <ul>
+        <li>Nominative (Subject): I, he, she, we, they — 'She and I went.' (NOT her and me)</li>
+        <li>Objective (Object): me, him, her, us, them — 'Give it to him and me.' (NOT he and I)</li>
+        <li>After prepositions, always use objective: 'Between you and me.' (NOT between you and I)</li>
+        <li>Reflexive: '-self' pronouns — 'He did it himself.' Not 'hisself'.</li>
+        <li>Relative pronouns: use 'who' for persons, 'which' for things, 'that' for either in defining clauses.</li>
+      </ul>
+      <h4>3.6 Prepositions — Commonly Tested Phrases</h4>
+      <p><strong>Angry with (person)</strong> She was angry with her friend. (NOT angry at a person)</p>
+      <p><strong>Angry at (situation)</strong> He was angry at the delay.</p>
+      <p><strong>Congratulate on</strong> I congratulate you on your success.</p>
+      <p><strong>Differ from</strong> This car differs from that one.</p>
+      <p><strong>Differ with</strong> I differ with you on this issue.</p>
+      <p><strong>Interested in</strong> She is interested in science.</p>
+      <p><strong>Responsible for</strong> He is responsible for the project.</p>
+      <p><strong>Superior to / Inferior to</strong> 'This is superior to that.' (NOT superior than)</p>
+      <p><strong>Oblivious of/to</strong> He was oblivious of the danger.</p>
+      <p><strong>Comply with</strong> You must comply with the rules.</p>
+      <p><strong>Insist on</strong> She insisted on leaving early.</p>
+      <h4>3.7 Vocabulary — Word Forms &amp; Usage</h4>
+      <p><strong>Ambiguous</strong> Unclear, vague, equivocal / Antonym: clear, definite.</p>
+      <p><strong>Loquacious</strong> Talkative, garrulous, verbose / Antonym: taciturn, reserved.</p>
+      <p><strong>Magnanimous</strong> Generous, noble, benevolent / Antonym: mean, petty.</p>
+      <p><strong>Belligerent</strong> Aggressive, hostile, combative / Antonym: peaceful, pacific.</p>
+      <p><strong>Candid</strong> Frank, honest, forthright / Antonym: deceitful, dishonest.</p>
+      <p><strong>Meticulous</strong> Very careful, precise, thorough / Antonym: careless, sloppy.</p>
+      <p><strong>Reticent</strong> Reserved, quiet, reluctant to speak / Antonym: outspoken, forthcoming.</p>
+      <p><strong>Feign</strong> Pretend, simulate, fake.</p>
+      <p><strong>Wane</strong> Decrease, decline, diminish / Antonym: wax, increase.</p>
+      <p><strong>Commonly Confused Words</strong></p>
+      <p><strong>Accept / Except</strong> Accept = to receive; Except = apart from.</p>
+      <p><strong>Affect / Effect</strong> Affect = verb; Effect = noun.</p>
+      <p><strong>Emigrate / Immigrate</strong> Emigrate = leave a country; Immigrate = enter a country.</p>
+      <p><strong>Principle / Principal</strong> Principle = rule/belief; Principal = main or head of school.</p>
+      <p><strong>Stationary / Stationery</strong> Stationary = not moving; Stationery = writing materials.</p>
+      <p><strong>Compliment / Complement</strong> Compliment = praise; Complement = goes well with.</p>
+      <p><strong>Elicit / Illicit</strong> Elicit = draw out; Illicit = illegal.</p>
+      <p><strong>Eminent / Imminent</strong> Eminent = distinguished; Imminent = about to happen.</p>
+      <p><strong>EXAM TIP:</strong> Learn at least 5 new vocabulary words per day before WAEC. Keep a vocabulary notebook.</p>
+      <h4>3.8 Sentences — Types &amp; Structures</h4>
+      <p><strong>Simple Sentence</strong> One independent clause. 'The dog barked.'</p>
+      <p><strong>Compound Sentence</strong> Two independent clauses joined by a coordinating conjunction.</p>
+      <p><strong>Complex Sentence</strong> One independent + one or more dependent clauses.</p>
+      <p><strong>Compound-Complex</strong> Two independent clauses + at least one dependent clause.</p>
+      <h4>3.9 Clauses &amp; Phrases</h4>
+      <ul>
+        <li>Main/Independent Clause: Can stand alone as a sentence.</li>
+        <li>Subordinate/Dependent Clause: Cannot stand alone.</li>
+        <li>Noun Clause: Acts as a noun. 'What he said surprised me.'</li>
+        <li>Adjective Clause: Modifies a noun. 'The man who called you is here.'</li>
+        <li>Adverbial Clause: Modifies a verb. 'She left before I arrived.'</li>
+        <li>Phrase: A group of words without a subject-verb pair.</li>
+      </ul>
+      <h4>3.10 Direct &amp; Indirect Speech</h4>
+      <p><strong>Direct</strong> 'I am happy,' she said.</p>
+      <p><strong>Indirect</strong> She said that she was happy.</p>
+      <p><strong>Tense shift</strong> Present → Past; Past → Past Perfect; Will → Would; Can → Could.</p>
+      <p><strong>Pronoun shift</strong> I → she/he; we → they; my → her/his.</p>
+      <p><strong>Commands</strong> 'Sit down!' he said → He ordered her to sit down.</p>
+      <p><strong>Questions</strong> 'Are you ready?' she asked → She asked if/whether I was ready.</p>
+      <h4>3.11 Conditional Sentences</h4>
+      <p><strong>Zero Conditional</strong> If + Simple Present, Simple Present.</p>
+      <p><strong>First Conditional</strong> If + Simple Present, will + infinitive.</p>
+      <p><strong>Second Conditional</strong> If + Simple Past, would + infinitive.</p>
+      <p><strong>Third Conditional</strong> If + Past Perfect, would have + past participle.</p>
+      <p><strong>EXAM TIP:</strong> In second conditionals use 'were' not 'was'.</p>
+      <h3>TOPIC 4: Concord (Agreement)</h3>
+      <p>Concord is the agreement between grammatical elements. WAEC tests concord heavily in Paper 1 objective questions.</p>
+      <h4>4.1 Number Concord</h4>
+      <ul>
+        <li>Singular noun + singular verb; plural noun + plural verb.</li>
+        <li>'News', 'mathematics', 'physics', 'economics', 'athletics' are singular despite the -s ending.</li>
+        <li>'Scissors', 'trousers', 'spectacles', 'cattle', 'police' are always plural.</li>
+        <li>'A number of' = plural; 'The number of' = singular.</li>
+        <li>Fractions/percentages agree with the noun that follows 'of'.</li>
+      </ul>
+      <h4>4.2 Person Concord</h4>
+      <p>1st person singular: I am / I was / I do.</p>
+      <p>2nd person: You are / You were / You do.</p>
+      <p>3rd person singular: He/She/It is / was / does.</p>
+      <p>1st person plural: We are / We were / We do.</p>
+      <p>3rd person plural: They are / They were / They do.</p>
+      <h4>4.3 Proximity Rule</h4>
+      <p>When subjects are joined by 'either...or' or 'neither...nor', the verb agrees with the NEAREST subject.</p>
+      <p>'Neither the teacher nor the students were present.' (students = nearer = plural)</p>
+      <p>'Neither the students nor the teacher was present.' (teacher = nearer = singular)</p>
+      <h3>TOPIC 5: Figures of Speech &amp; Literary Devices</h3>
+      <p>Figures of speech are tested in both Paper 1 and comprehension questions. You must be able to identify them and explain their effect.</p>
+      <ul>
+        <li><strong>Simile</strong> 'She runs like the wind.'</li>
+        <li><strong>Metaphor</strong> 'Life is a journey.'</li>
+        <li><strong>Personification</strong> 'The trees whispered in the wind.'</li>
+        <li><strong>Hyperbole</strong> 'I've told you a million times!'</li>
+        <li><strong>Irony</strong> Saying the opposite of what you mean.</li>
+        <li><strong>Sarcasm</strong> Harsh irony used to mock.</li>
+        <li><strong>Oxymoron</strong> 'Bittersweet', 'living death'.</li>
+        <li><strong>Paradox</strong> 'To err is human; to forgive, divine.'</li>
+        <li><strong>Alliteration</strong> Repetition of initial sounds.</li>
+        <li><strong>Assonance</strong> Repetition of vowel sounds.</li>
+        <li><strong>Onomatopoeia</strong> Words that imitate sounds.</li>
+        <li><strong>Euphemism</strong> A mild expression for something unpleasant.</li>
+        <li><strong>Synecdoche</strong> Part represents whole.</li>
+        <li><strong>Metonymy</strong> Related word used in place of another.</li>
+        <li><strong>Antithesis</strong> Contrasting parallel ideas.</li>
+        <li><strong>Rhetorical Question</strong> Asked for effect.</li>
+        <li><strong>Apostrophe</strong> Addressing absent person or idea.</li>
+        <li><strong>Chiasmus</strong> Reversing structures.</li>
+        <li><strong>Pun</strong> Play on words.</li>
+      </ul>
+      <p><strong>EXAM TIP:</strong> When asked to identify a figure of speech, explain its effect, not just name it.</p>
+      <h3>TOPIC 6: Test of Orals (Paper 3) — Phonetics &amp; Phonology</h3>
+      <p>Paper 3 tests spoken English. It covers vowel sounds, consonants, rhymes, stress, and intonation.</p>
+      <h4>6.1 Vowel Sounds — The 12 Pure Vowels</h4>
+      <p>/iː/ BEAT, FEEL, SHEEP, SEAT, KEY</p>
+      <p>/ɪ/ BIT, FILL, SHIP, SIT, KIT</p>
+      <p>/e/ BET, FELL, STEP, PET, HEAD</p>
+      <p>/æ/ BAT, CAT, HAP, TRAP, MAN</p>
+      <p>/ɑː/ BATH, CAR, FARM, HARD, CALM</p>
+      <p>/ɒ/ BOT, COUGH, GOD, LOT, STOP</p>
+      <p>/ɔː/ BOUGHT, FORD, LAW, THOUGHT, CALL</p>
+      <p>/ʊ/ FOOT, LOOK, PULL, PUSH, BOOK</p>
+      <p>/uː/ FOOD, FOOL, RULE, MOON, BLUE</p>
+      <p>/ʌ/ BUD, CUP, FUN, LUCK, MUST</p>
+      <p>/ɜː/ BIRD, FERN, GIRL, HURT, WORD</p>
+      <p>/ə/ ABOUT, COMMA, BUTTER</p>
+      <h4>6.2 Diphthongs</h4>
+      <p>/eɪ/ FACE, PLAY, RAIN, LATE, EIGHT</p>
+      <p>/aɪ/ PRICE, MY, LIGHT, FINE, KITE</p>
+      <p>/ɔɪ/ CHOICE, BOY, COIN, VOID, NOISE</p>
+      <p>/əʊ/ GOAT, HOME, LOW, MOST, BOAT</p>
+      <p>/aʊ/ MOUTH, NOW, CLOUD, FOUND, DOWN</p>
+      <p>/ɪə/ NEAR, HERE, FEAR, BEER, PIER</p>
+      <p>/eə/ SQUARE, HAIR, BEAR, CARE, FAIR</p>
+      <p>/ʊə/ CURE, POOR, TOUR, SURE, PURE</p>
+      <h4>6.3 Consonant Sounds</h4>
+      <p>/p/ vs /b/ PET vs BET — voiceless vs voiced bilabial plosive.</p>
+      <p>/t/ vs /d/ TEN vs DEN — voiceless vs voiced alveolar plosive.</p>
+      <p>/k/ vs /g/ CAP vs GAP — voiceless vs voiced velar plosive.</p>
+      <p>/f/ vs /v/ FAN vs VAN — voiceless vs voiced labiodental fricative.</p>
+      <p>/s/ vs /z/ SIP vs ZIP — voiceless vs voiced alveolar fricative.</p>
+      <p>/θ/ vs /ð/ THINK vs THIS — voiceless vs voiced dental fricative.</p>
+      <p>/ʃ/ vs /ʒ/ SHOE vs MEASURE — 'sh' vs 'zh'.</p>
+      <p>/tʃ/ vs /dʒ/ CHURCH vs JUDGE — voiceless vs voiced affricates.</p>
+      <p>/m/, /n/, /ŋ/ MAM, NUN, RING — nasal consonants.</p>
+      <p>/l/ vs /r/ LATE vs RATE — lateral vs retroflex approximant.</p>
+      <p>Silent letters: KNIFE, WRAP, KNOCK, GNAW.</p>
+      <h4>6.4 Word Stress</h4>
+      <ul>
+        <li>Present vs present: PResent (noun) vs preSENT (verb).</li>
+        <li>Record vs record: REcord (noun) vs reCORD (verb).</li>
+        <li>Conduct vs conduct: CONduct (noun) vs conDUCT (verb).</li>
+        <li>Permit vs permit: PERmit (noun) vs perMIT (verb).</li>
+      </ul>
+      <p>2-syllable nouns usually stress the first syllable. 2-syllable verbs often stress the second syllable.</p>
+      <p>Words ending -tion, -sion, -ic often stress the syllable before the suffix.</p>
+      <p><strong>EXAM TIP:</strong> For stress questions, read each option aloud and mark the stressed syllable.</p>
+      <h4>6.5 Rhyme</h4>
+      <p>Rhyming words share the same ending sound, not necessarily spelling.</p>
+      <p>HEIGHT rhymes with LIGHT, NIGHT, KITE, WRITE.</p>
+      <p>THOUGH rhymes with GO, SHOW, KNOW, FLOW.</p>
+      <p>THROUGH rhymes with BLUE, SHOE, NEW, TRUE.</p>
+      <p>COUGH rhymes with OFF, SCOFF, DOFF.</p>
+      <p>TOUGH rhymes with ROUGH, STUFF, BLUFF.</p>
+      <h4>6.6 Intonation</h4>
+      <p><strong>Falling Intonation</strong> used for statements, commands, and wh-questions.</p>
+      <p><strong>Rising Intonation</strong> used for yes/no questions and uncertainty.</p>
+      <p><strong>Fall-Rise</strong> shows contrast or reservation.</p>
+      <p><strong>Rise-Fall</strong> expresses strong feeling or surprise.</p>
+      <h3>TOPIC 7: Punctuation &amp; Spelling</h3>
+      <h4>7.1 Punctuation Marks and Their Uses</h4>
+      <p><strong>Full Stop</strong> Ends a declarative sentence.</p>
+      <p><strong>Comma</strong> Separates items and clauses.</p>
+      <p><strong>Apostrophe</strong> Shows possession or contractions.</p>
+      <p><strong>Colon</strong> Introduces a list or explanation.</p>
+      <p><strong>Semicolon</strong> Separates related independent clauses.</p>
+      <p><strong>Question Mark</strong> Ends a direct question.</p>
+      <p><strong>Exclamation Mark</strong> Shows strong emotion.</p>
+      <p><strong>Quotation Marks</strong> Enclose direct speech or titles.</p>
+      <p><strong>Hyphen</strong> Joins compound words.</p>
+      <p><strong>Dash</strong> Marks a strong break or emphasis.</p>
+      <h4>7.2 Common Spelling Rules</h4>
+      <ol>
+        <li>I before E except after C.</li>
+        <li>Drop the final E before a vowel suffix.</li>
+        <li>Keep the final E before a consonant suffix.</li>
+        <li>Double the final consonant in short words before a vowel suffix.</li>
+        <li>Change Y to I before adding a suffix when Y follows a consonant.</li>
+      </ol>
+      <h4>7.3 Commonly Misspelled Words in WAEC</h4>
+      <ul>
+        <li>Accommodation — 2 c's and 2 m's.</li>
+        <li>Separate — sep-A-rate.</li>
+        <li>Occurrence — 2 c's and 2 r's.</li>
+        <li>Necessary — 1 c, 2 s's.</li>
+        <li>Privilege — not priviledge.</li>
+        <li>Embarrass — 2 r's and 2 s's.</li>
+        <li>Definitely — not definately.</li>
+        <li>Recommend — 1 c, 2 m's.</li>
+        <li>Conscience — not concience.</li>
+        <li>Receive — ei after c.</li>
+      </ul>
+      <h3>TOPIC 8: Register &amp; Varieties of English</h3>
+      <p>Register is the style of language appropriate for a specific context, audience, and purpose.</p>
+      <p><strong>Formal Register</strong> Used in official, professional, and academic settings.</p>
+      <p><strong>Informal Register</strong> Used with friends and family.</p>
+      <p><strong>Semi-formal Register</strong> Polite but not stiff.</p>
+      <p><strong>Technical/Professional</strong> Field-specific vocabulary for specialists.</p>
+      <p><strong>Standard English</strong> Accepted formal language used in education and exams.</p>
+      <p><strong>Non-standard English</strong> Dialectal or colloquial forms not used in WAEC essays.</p>
+      <p><strong>EXAM TIP:</strong> Use standard grammar even if dialect sounds normal.</p>
+      <h3>TOPIC 9: Poetry Appreciation (Comprehension of Poems)</h3>
+      <p>Poetry questions test your understanding of meaning, structure, and devices.</p>
+      <h4>9.1 Key Elements of Poetry</h4>
+      <p><strong>Theme</strong> The central idea or message.</p>
+      <p><strong>Tone</strong> The poet's attitude.</p>
+      <p><strong>Mood</strong> The feeling created for the reader.</p>
+      <p><strong>Stanza</strong> A group of lines like a paragraph.</p>
+      <p><strong>Line</strong> A single row of words.</p>
+      <p><strong>Rhyme Scheme</strong> Pattern of end rhymes.</p>
+      <p><strong>Rhythm/Metre</strong> Pattern of stressed and unstressed syllables.</p>
+      <p><strong>Imagery</strong> Language that appeals to the senses.</p>
+      <p><strong>Symbolism</strong> Object representing an idea.</p>
+      <p><strong>Diction</strong> Choice of words.</p>
+      <p><strong>Voice/Persona</strong> The speaker of the poem.</p>
+      <h4>9.2 How to Answer Poetry Questions</h4>
+      <ol>
+        <li>Read the poem twice.</li>
+        <li>Identify the theme.</li>
+        <li>Identify the tone.</li>
+        <li>Name literary devices with evidence.</li>
+        <li>Explain how each device helps the meaning.</li>
+        <li>Write full sentences and use literary terminology.</li>
+      </ol>
+      <p>Sample question: 'What is the dominant mood of this poem? Use evidence from the text.' Always quote when asked for evidence.</p>
+      <h3>TOPIC 10: WASSCE Exam Strategy &amp; Tips</h3>
+      <h4>10.1 Paper 1 — Objectives</h4>
+      <ul>
+        <li>Answer ALL 80 questions. No negative marking — always guess if unsure.</li>
+        <li>Read each question and all four options before choosing.</li>
+        <li>Eliminate obviously wrong options first.</li>
+        <li>Use the word in context for vocabulary questions.</li>
+        <li>For grammar questions, say the sentence aloud in your head.</li>
+        <li>Time: 80 minutes for 80 questions.</li>
+      </ul>
+      <h4>10.2 Paper 2 — Continuous Writing &amp; Comprehension</h4>
+      <ul>
+        <li>Read instructions carefully.</li>
+        <li>For essays: plan for 5 minutes first.</li>
+        <li>Write 450–600 words for the essay.</li>
+        <li>Leave 2 minutes to proofread.</li>
+        <li>For comprehension: answer all questions.</li>
+        <li>Use the exact number of sentences or words requested.</li>
+      </ul>
+      <h4>10.3 Paper 3 — Test of Orals</h4>
+      <ul>
+        <li>Study phonemic symbols with real words.</li>
+        <li>Practice speaking aloud.</li>
+        <li>For rhyme questions, focus on sound, not spelling.</li>
+        <li>For stress questions, mark syllables clearly.</li>
+      </ul>
+      <h4>10.4 General Study Tips</h4>
+      <ol>
+        <li>Read widely: newspapers, novels, non-fiction.</li>
+        <li>Practice past WAEC questions from the last 10 years.</li>
+        <li>Build vocabulary daily.</li>
+        <li>Write a timed essay every week.</li>
+        <li>Study the WAEC marking scheme.</li>
+        <li>Form a study group and discuss passages.</li>
+        <li>Pay attention to model answers for letter and report writing.</li>
+      </ol>
+      <p><strong>GOOD LUCK IN YOUR WASSCE!</strong> Hard work, consistent practice, and confidence are your best tools.</p>
+    `
+  },
+  physics: {
+    title: 'Physics Study Notes',
+    subject: '⚡ Physics · 5 Notes',
+    content: `
+      <h3>1. Newton's Laws of Motion</h3>
+      <p><strong>1st Law:</strong> A body remains at rest or in uniform motion unless acted upon by a net external force.<br><strong>2nd Law:</strong> F = ma<br><strong>3rd Law:</strong> For every action, there is an equal and opposite reaction.</p>
+      <div class="note-formula"><strong>F = ma</strong> &nbsp;|&nbsp; Force (N) = Mass (kg) × Acceleration (m/s²)</div>
+      <h3>2. Electricity</h3>
+      <p>Ohm's Law: V = IR. Resistors in series: R = R₁ + R₂. Resistors in parallel: 1/R = 1/R₁ + 1/R₂. Power: P = IV = I²R = V²/R.</p>
+      <h3>3. Waves</h3>
+      <p>Wave speed v = fλ, where f = frequency (Hz) and λ = wavelength (m). Longitudinal waves (sound) and transverse waves (light). Sound cannot travel in a vacuum.</p>
+      <h3>4. Optics</h3>
+      <p>Snell's Law: n₁ sin θ₁ = n₂ sin θ₂. Concave mirrors converge light; convex mirrors diverge. Mirror formula: 1/f = 1/v + 1/u.</p>
+      <h3>5. Modern Physics</h3>
+      <p>Radioactivity: alpha (α), beta (β), and gamma (γ) radiation. Half-life: time for half the nuclei to decay. E = mc² (Einstein's mass-energy equivalence).</p>
+    `
+  },
+  chemistry: {
+    title: 'Chemistry Study Notes',
+    subject: '⚗️ Chemistry · 5 Notes',
+    content: `
+      <h3>1. Atomic Structure</h3>
+      <p>Atoms consist of protons (+), neutrons (0), and electrons (–). Atomic number = number of protons. Mass number = protons + neutrons. Electrons occupy shells: 2, 8, 18…</p>
+      <h3>2. Chemical Bonding</h3>
+      <p><strong>Ionic bonding:</strong> transfer of electrons (metals + non-metals). <strong>Covalent bonding:</strong> sharing of electrons (non-metals). <strong>Metallic bonding:</strong> sea of delocalized electrons.</p>
+      <h3>3. Chemical Reactions</h3>
+      <p>Acids react with metals → salt + hydrogen. Acids react with carbonates → salt + water + CO₂. Neutralisation: acid + base → salt + water.</p>
+      <h3>4. Organic Chemistry</h3>
+      <p>Hydrocarbons: alkanes (CₙH₂ₙ₊₂), alkenes (CₙH₂ₙ), alkynes (CₙH₂ₙ₋₂). Alkenes undergo addition reactions; alkanes undergo substitution reactions.</p>
+      <h3>5. Electrolysis</h3>
+      <p>Electrolysis uses electricity to decompose compounds. Cathode (–): reduction (cations gain electrons). Anode (+): oxidation (anions lose electrons).</p>
+    `
+  },
+  biology: {
+    title: 'Biology Study Notes',
+    subject: '🔬 Biology · 6 Notes',
+    content: `
+      <h3>1. Cell Biology</h3>
+      <p>All living things are made of cells. Plant cells have a cell wall, chloroplasts, and a large vacuole. Animal cells do not. Mitochondria = powerhouse. Nucleus = control centre.</p>
+      <h3>2. Genetics</h3>
+      <p>DNA carries genetic information in genes. Alleles can be dominant or recessive. Mendel's Laws: Law of Segregation and Law of Independent Assortment. Blood group genetics: ABO system.</p>
+      <h3>3. Nutrition</h3>
+      <p>Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (in presence of light and chlorophyll). Respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP.</p>
+      <h3>4. Ecology</h3>
+      <p>Ecosystems include producers, consumers, and decomposers. Food chains show energy flow. Energy decreases by ~90% at each trophic level.</p>
+      <h3>5. Reproduction</h3>
+      <p>Sexual reproduction: involves two parents, produces genetic variation. Asexual reproduction: one parent, produces genetically identical offspring (clones).</p>
+    `
+  },
+  government: {
+    title: 'Government Study Notes',
+    subject: '🏛️ Government · 3 Notes',
+    content: `
+      <h3>1. Concepts of Government</h3>
+      <p>Government is the institution responsible for making and enforcing laws. The three arms of government are the Legislature (makes laws), Executive (implements laws), and Judiciary (interprets laws).</p>
+      <h3>2. Democracy</h3>
+      <p>Democracy means government by the people. Features: free and fair elections, rule of law, fundamental human rights, independent judiciary, and freedom of the press.</p>
+      <h3>3. Nigerian Government Structure</h3>
+      <p>Nigeria operates a federal system with 36 states and the FCT. The President heads the executive. The National Assembly comprises the Senate and House of Representatives.</p>
+    `
+  },
+  economics: {
+    title: 'Economics Study Notes',
+    subject: '📊 Economics · 3 Notes',
+    content: `
+      <h3>1. Supply and Demand</h3>
+      <p>Law of Demand: as price rises, quantity demanded falls (ceteris paribus). Law of Supply: as price rises, quantity supplied rises. Equilibrium occurs where demand = supply.</p>
+      <h3>2. Market Structures</h3>
+      <p><strong>Perfect competition:</strong> many sellers, identical products. <strong>Monopoly:</strong> one seller controls market. <strong>Oligopoly:</strong> few dominant sellers. <strong>Monopolistic competition:</strong> many sellers, differentiated products.</p>
+      <h3>3. National Income</h3>
+      <p>GDP (Gross Domestic Product) measures the total value of goods and services produced in a country in a year. GDP = C + I + G + (X – M). GNP = GDP + net income from abroad.</p>
+    `
+  },
+  literature: { title: 'Literature in English Notes', subject: '📚 Literature · 1 Note', content: '<h3>1. Prose: Things Fall Apart</h3><p>Written by Chinua Achebe, this novel explores the life of Okonkwo and the effects of colonialism on Igbo society. Key themes: tradition vs. change, masculinity, fate, and cultural clash. Okonkwo\'s tragic flaw is his fear of weakness inherited from his father Unoka.</p>' },
+  history: { title: 'History Study Notes', subject: '📜 History · 1 Note', content: '<h3>1. Nigerian Independence</h3><p>Nigeria gained independence from Britain on October 1, 1960. Key nationalist leaders: Nnamdi Azikiwe, Obafemi Awolowo, and Ahmadu Bello. Nigeria became a republic on October 1, 1963, with Azikiwe as the first President.</p>' },
+  geography: { title: 'Geography Study Notes', subject: '🗺️ Geography · 1 Note', content: '<h3>1. Climate and Vegetation</h3><p>West Africa has distinct climate zones from south to north: Rainforest, Guinea Savanna, Sudan Savanna, and Sahel. Temperature is high year-round; rainfall varies by season and latitude. The Sahara Desert is the largest hot desert in the world.</p>' },
+  commerce: { title: 'Commerce Study Notes', subject: '🏪 Commerce · 1 Note', content: '<h3>1. Trade and Documents</h3><p>Home trade: buying and selling within a country. Foreign trade: international buying and selling. Key trade documents: Invoice (bill for goods), Receipt (proof of payment), Advice Note (goods dispatched), Bill of Lading (overseas shipment contract).</p>' },
+  crs: { title: 'Christian Religious Studies Notes', subject: '✝️ CRS · 1 Note', content: '<h3>1. The Life of Jesus Christ</h3><p>Jesus was born in Bethlehem to Mary and Joseph. He began his ministry at age 30 after baptism by John the Baptist. He performed miracles, taught through parables, and was crucified at Calvary. He rose again on the third day — the Resurrection is the foundation of Christian faith.</p>' }
+};
+
+function openSubjectNotes(subject) {
+  const note = NOTES[subject];
+  if (!note) return;
+  document.getElementById('modalSubject').textContent = note.subject;
+  document.getElementById('modalTitle').textContent = note.title;
+
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = note.content;
+  const children = Array.from(tempDiv.children);
+
+  const sections = [];
+  let currentSection = null;
+
+  children.forEach(node => {
+    if (node.tagName === 'H3') {
+      if (currentSection) sections.push(currentSection);
+      currentSection = {
+        id: `topic-${subject}-${sections.length}`,
+        title: node.textContent,
+        html: [node.outerHTML]
+      };
+    } else if (currentSection) {
+      currentSection.html.push(node.outerHTML);
+    }
+  });
+  if (currentSection) sections.push(currentSection);
+
+  let topicsHTML = '';
+  let contentHTML = '';
+  if (sections.length) {
+    topicsHTML += '<div class="note-topic-label">Topics:</div><div class="note-modal-topics">';
+    sections.forEach((section, idx) => {
+      const activeClass = idx === 0 ? ' active' : '';
+      topicsHTML += `<button class="topic-btn${activeClass}" onclick="selectTopic('${section.id}')">${section.title}</button>`;
+      contentHTML += `<div id="${section.id}" class="note-topic-section${activeClass}">${section.html.join('')}</div>`;
+    });
+    topicsHTML += '</div>';
+  }
+
+  document.getElementById('modalTopics').innerHTML = topicsHTML;
+  document.getElementById('modalContent').innerHTML = contentHTML;
+  document.getElementById('noteModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function selectTopic(topicId) {
+  document.querySelectorAll('.note-topic-section').forEach(section => {
+    section.classList.toggle('active', section.id === topicId);
+  });
+  document.querySelectorAll('.topic-btn').forEach(button => {
+    button.classList.toggle('active', button.getAttribute('onclick').includes(topicId));
+  });
+  const element = document.getElementById(topicId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function closeModal() {
+  document.getElementById('noteModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('notesSearch').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  let any = false;
+  document.querySelectorAll('.notes-card').forEach(c => {
+    const text = c.textContent.toLowerCase();
+    const show = !q || text.includes(q);
+    c.style.display = show ? '' : 'none';
+    if (show) any = true;
+  });
+  document.getElementById('notesNoResults').style.display = any ? 'none' : 'block';
+});
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+document.querySelectorAll('.notes-card').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
